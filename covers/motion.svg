@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400">
+ <defs>
+ <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle fill="#5be3d2" fill-opacity=".24" cx="2" cy="2" r="1.3"/></pattern>
+ <linearGradient id="shine" x2="1" y2=".8"><stop stop-color="#fff"/><stop offset=".38" stop-color="#5be3d2"/><stop offset="1" stop-color="#5be3d2" stop-opacity=".5"/></linearGradient>
+ <radialGradient id="light"><stop stop-color="#5be3d2" stop-opacity=".22"/><stop offset="1" stop-color="#5be3d2" stop-opacity=".03"/></radialGradient>
+ </defs>
+ <rect width="800" height="400" fill="#0c0c10"/><rect width="800" height="400" fill="url(#light)"/>
+ <rect width="800" height="400" fill="url(#dots)"/>
+ <g stroke="#5be3d2" fill="none">
+ <path stroke-dasharray="5 7" opacity=".65" d="M145 301H655M145 99H655M191 65v266M611 65v266"/>
+ <path stroke-width="2" d="M190 300L427 300M610 99L386 99"/>
+ <g fill="#112a2a" stroke-width="3"><circle cx="427" cy="300" r="8"/><circle cx="386" cy="99" r="8"/></g>
+ <path d="M190 300C427 300 386 99 610 99" stroke-width="5" stroke="url(#shine)"/>
+ <circle cx="190.00" cy="300.00" r="18" fill="url(#shine)" fill-opacity="0" stroke-width="2"/><circle cx="264.25" cy="292.01" r="18" fill="url(#shine)" fill-opacity="0.08" stroke-width="2"/><circle cx="320.11" cy="270.82" r="18" fill="url(#shine)" fill-opacity="0.16" stroke-width="2"/><circle cx="363.21" cy="240.61" r="18" fill="url(#shine)" fill-opacity="0.24" stroke-width="2"/><circle cx="399.18" cy="205.53" r="40" fill="url(#shine)" fill-opacity="1" stroke-width="2"/><circle cx="433.65" cy="169.75" r="18" fill="url(#shine)" fill-opacity="0.4" stroke-width="2"/><circle cx="472.25" cy="137.45" r="18" fill="url(#shine)" fill-opacity="0.48" stroke-width="2"/><circle cx="520.61" cy="112.79" r="18" fill="url(#shine)" fill-opacity="0.56" stroke-width="2"/><circle cx="610.00" cy="99.00" r="18" fill="url(#shine)" fill-opacity="0.64" stroke-width="2"/>
+ </g>
+ </svg>

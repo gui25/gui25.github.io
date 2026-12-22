@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400">
+ <defs>
+ <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle fill="#bca2ff" fill-opacity=".24" cx="2" cy="2" r="1.3"/></pattern>
+ <linearGradient id="shine" x2="1" y2=".8"><stop stop-color="#fff"/><stop offset=".38" stop-color="#bca2ff"/><stop offset="1" stop-color="#bca2ff" stop-opacity=".5"/></linearGradient>
+ <radialGradient id="light"><stop stop-color="#bca2ff" stop-opacity=".22"/><stop offset="1" stop-color="#bca2ff" stop-opacity=".03"/></radialGradient>
+ </defs>
+ <rect width="800" height="400" fill="#0c0c10"/><rect width="800" height="400" fill="url(#light)"/>
+ <rect width="800" height="400" fill="url(#dots)"/>
+ <g transform="translate(395,199) rotate(-14)" stroke="#bca2ff">
+ <g fill="none" stroke-dasharray="6 5" opacity=".75"><path d="M-240 -95H240M-240 95H240M-180 -140V140M180 -140V140"/><circle cx="-90" cy="0" r="91"/><circle cx="90" cy="0" r="91"/></g>
+ <rect x="-149" y="-35" width="298" height="130" rx="65" fill="#2c2151"/><rect x="-149" y="-41" width="298" height="130" rx="65" fill="#2c2151"/><rect x="-149" y="-47" width="298" height="130" rx="65" fill="#2c2151"/><rect x="-149" y="-53" width="298" height="130" rx="65" fill="#2c2151"/><rect x="-149" y="-59" width="298" height="130" rx="65" fill="#2c2151"/><rect x="-149" y="-65" width="298" height="130" rx="65" fill="url(#shine)"/>
+ <circle cx="83" cy="0" r="51" stroke="white" fill="#19102f" stroke-width="3"/>
+ <path d="M-74 -14l-16 14 16 14 M-31 -14l16 14-16 14M-47 -20L-58 20" stroke="#221336" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ </g>
+ </svg>

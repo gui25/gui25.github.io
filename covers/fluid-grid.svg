@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400">
+ <defs>
+ <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle fill="#ff7844" fill-opacity=".24" cx="2" cy="2" r="1.3"/></pattern>
+ <linearGradient id="shine" x2="1" y2=".8"><stop stop-color="#fff"/><stop offset=".38" stop-color="#ff7844"/><stop offset="1" stop-color="#ff7844" stop-opacity=".5"/></linearGradient>
+ <radialGradient id="light"><stop stop-color="#ff7844" stop-opacity=".22"/><stop offset="1" stop-color="#ff7844" stop-opacity=".03"/></radialGradient>
+ </defs>
+ <rect width="800" height="400" fill="#0c0c10"/><rect width="800" height="400" fill="url(#light)"/>
+ <rect width="800" height="400" fill="url(#dots)"/>
+ <g transform="translate(400 200) matrix(.93 -.27 .58 .75 0 0)" stroke="url(#shine)" stroke-width="2">
+ <rect x="-172" y="-127" width="108" height="78" rx="10" fill="#1e1417" fill-opacity="1"/>
+<rect x="-172" y="-39" width="108" height="78" rx="10" fill="#1e1417" fill-opacity="1"/>
+<rect x="-172" y="49" width="108" height="78" rx="10" fill="#1e1417" fill-opacity="1"/>
+<rect x="-54" y="-127" width="108" height="78" rx="10" fill="#1e1417" fill-opacity="1"/>
+<rect x="-54" y="-39" width="108" height="78" rx="10" fill="url(#shine)" fill-opacity="1"/>
+<rect x="-54" y="49" width="108" height="78" rx="10" fill="#1e1417" fill-opacity="1"/>
+<rect x="64" y="-127" width="108" height="78" rx="10" fill="url(#shine)" fill-opacity="0.5"/>
+<rect x="64" y="-39" width="108" height="78" rx="10" fill="#1e1417" fill-opacity="1"/>
+<rect x="64" y="49" width="108" height="78" rx="10" fill="#1e1417" fill-opacity="1"/>
+ <path d="M-216 -44h432M-216 44h432M59 -157v314M-59 -157v314" stroke-dasharray="3 8" opacity=".65"/>
+ </g>
+ </svg>
