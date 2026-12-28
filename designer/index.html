@@ -1,0 +1,80 @@
+<!doctype html>
+<html data-local-studio="true" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="color-scheme" content="dark light" />
+    <style>
+      html[data-portfolio]:not([data-studio-theme]),
+      html[data-portfolio]:not([data-studio-theme]) body {
+        background: #161618;
+        color: #f6f6f6;
+        color-scheme: dark;
+      }
+      html[data-portfolio] #preview {
+        background: transparent;
+      }
+      html[data-portfolio] body[data-opening] > :is(.studio-header, main) {
+        visibility: hidden;
+      }
+      html[data-portfolio] body[data-opening]:not(:has(#password))::before {
+        content: 'Profolio Studio';
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        font: 600 18px system-ui;
+        letter-spacing: -0.4px;
+        background: var(--surface, #161618);
+        color: var(--ink, #fff);
+      }
+    </style>
+    <link id="studio-favicon" rel="icon" href="/mark.svg" />
+    <title>Profolio Studio</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body data-opening>
+    <header class="studio-header">
+      <h1 class="sr-only">Profolio Studio</h1>
+      <a href="../" class="brand" aria-label="Profolio Kit"
+        ><svg width="28" height="26" viewBox="0 0 28 26" fill="currentColor" aria-hidden="true">
+          <path d="M1 1h16a9 9 0 1 1 0 18h-5v-6h5a3 3 0 0 0 0-6H1zM1 10h7v15H1z" /></svg
+        >Studio</a
+      >
+      <small id="status" role="status"></small>
+      <div class="tools">
+        <button id="undo">↶</button><button id="redo">↷</button>
+        <button id="files"></button>
+        <button id="publish" class="main"></button>
+      </div>
+    </header>
+    <main>
+      <aside>
+        <small id="syncMessage" role="status" hidden></small>
+        <nav id="tabs"></nav>
+        <div id="panel"></div>
+      </aside>
+      <section id="stage">
+        <div class="bar">
+          <div id="sizes"></div>
+          <button id="fullscreen"></button>
+        </div>
+        <div class="canvas">
+          <iframe id="preview" title="Portfolio" sandbox="allow-same-origin"></iframe>
+        </div>
+      </section>
+    </main>
+    <dialog id="dialog">
+      <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+      <div id="sheet"></div>
+    </dialog>
+    <input type="file" id="restore" accept=".json,application/json" hidden />
+    <noscript>Profolio Studio requires JavaScript.</noscript>
+  </body>
+</html>

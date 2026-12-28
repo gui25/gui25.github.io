@@ -21,25 +21,47 @@ export function jump(): Keyframe[] {
   return keys;
 }
 
-export function mountAssembly(scene: HTMLElement) {
+// Values are milliseconds from the first frame. Also used by the motion guide.
+export const timeline: Record<string, [number, number]> = {
+  '.shell': [0, 740],
+  '.wire path': [160, 550],
+  '.artwork': [350, 710],
+  '.titles': [640, 640],
+  '.transport': [780, 670],
+  '.play-slot': [1120, 1040],
+  '.scrubber': [1820, 620],
+  '.cursor-demo': [1910, 610],
+  '.handles': [2220, 540],
+  '.assembly': [1830, 360],
+};
+export const assemblyDuration = Math.max(
+  ...Object.values(timeline).map(([delay, duration]) => delay + duration),
+);
+
+export function mountAssembly(scene: HTMLElement, persist = true) {
   const stage = get('.stage');
   const motion = get('#motion');
   const layers = get('#layers');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let stopped = reduced.matches || preferences.read('motion') === 'paused';
   let animations: Animation[] = [];
+  let speed = 1;
+  const setSpeed = (rate: number) => {
+    speed = rate;
+    for (const animation of animations) animation.updatePlaybackRate(speed);
+  };
   let entranceObserver: IntersectionObserver | undefined;
 
-  function animate(
-    selector: string,
-    keys: Keyframe[],
-    start: number,
-    duration: number,
-    easing = 'cubic-bezier(.22,.9,.32,1)',
-  ) {
-    animations.push(
-      get(selector, scene).animate(keys, { delay: start, duration, easing, fill: 'backwards' }),
-    );
+  function animate(selector: string, keys: Keyframe[], easing = 'cubic-bezier(.22,.9,.32,1)') {
+    const [start, duration] = timeline[selector];
+    const sequence = get(selector, scene).animate(keys, {
+      delay: start,
+      duration,
+      easing,
+      fill: 'backwards',
+    });
+    sequence.playbackRate = speed;
+    animations.push(sequence);
   }
   function settle() {
     entranceObserver?.disconnect();
@@ -67,40 +89,19 @@ export function mountAssembly(scene: HTMLElement) {
       { opacity: 0, translate: from, rotate: '-6deg', scale: 0.84 },
       { opacity: 1, translate: '0 0 0', rotate: '0deg', scale: 1 },
     ];
-    animate(
-      '.shell',
-      [
-        { opacity: 0.08, translate: '4% 6% -16cqi', rotate: 'x 26deg' },
-        { opacity: 1, translate: '0 0 0', rotate: 'x 0deg' },
-      ],
-      0,
-      740,
-    );
-    animate(
-      '.wire path',
-      [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }],
-      160,
-      550,
-      'ease-in-out',
-    );
-    animate('.artwork', entrance('10% -24% 18cqi'), 350, 710);
-    animate('.titles', entrance('-25% 6% 10cqi'), 640, 640);
-    animate('.transport', entrance('14% 94% 8cqi'), 780, 670);
-    animate('.play-slot', jump(), 1120, 1040, 'linear');
-    animate(
-      '.scrubber',
-      [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }],
-      1820,
-      620,
-    );
-    animate('.cursor-demo', entrance('145% 230% 5cqi'), 1910, 610);
-    animate(
-      '.handles',
-      [{ opacity: 0 }, { opacity: 1, offset: 0.45 }, { opacity: 0.62 }],
-      2220,
-      540,
-    );
-    animate('.assembly', [{ scale: 1 }, { scale: 0.985, offset: 0.36 }, { scale: 1 }], 1830, 360);
+    animate('.shell', [
+      { opacity: 0.08, translate: '4% 6% -16cqi', rotate: 'x 26deg' },
+      { opacity: 1, translate: '0 0 0', rotate: 'x 0deg' },
+    ]);
+    animate('.wire path', [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], 'ease-in-out');
+    animate('.artwork', entrance('10% -24% 18cqi'));
+    animate('.titles', entrance('-25% 6% 10cqi'));
+    animate('.transport', entrance('14% 94% 8cqi'));
+    animate('.play-slot', jump(), 'linear');
+    animate('.scrubber', [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }]);
+    animate('.cursor-demo', entrance('145% 230% 5cqi'));
+    animate('.handles', [{ opacity: 0 }, { opacity: 1, offset: 0.45 }, { opacity: 0.62 }]);
+    animate('.assembly', [{ scale: 1 }, { scale: 0.985, offset: 0.36 }, { scale: 1 }]);
   }
   layers.addEventListener('click', () => {
     settle();
@@ -108,12 +109,12 @@ export function mountAssembly(scene: HTMLElement) {
   });
   motion.addEventListener('click', () => {
     stopped = !stopped;
-    preferences.save('motion', stopped ? 'paused' : 'playing');
+    if (persist) preferences.save('motion', stopped ? 'paused' : 'playing');
     update();
   });
   get('#replay').addEventListener('click', () => {
     stopped = false;
-    preferences.save('motion', 'playing');
+    if (persist) preferences.save('motion', 'playing');
     update();
     assemble();
   });
@@ -135,7 +136,28 @@ export function mountAssembly(scene: HTMLElement) {
   });
   stage.addEventListener('pointerleave', () => turn());
   update();
-  if (stopped) return;
+  const controls = {
+    setSpeed,
+    seek(time: number) {
+      if (!animations.length) assemble();
+      stopped = true;
+      update();
+      for (const a of animations) {
+        a.pause();
+        a.currentTime = time;
+      }
+    },
+    reset() {
+      settle();
+      setLayers(false);
+      speed = 1;
+      stopped = reduced.matches || preferences.read('motion') === 'paused';
+      turn();
+      update();
+      if (!stopped) assemble();
+    },
+  };
+  if (stopped) return controls;
   // Start the sequence on first view, including narrow screens where the player sits below the fold.
   const rect = stage.getBoundingClientRect();
   const threshold = 0.5;
@@ -151,4 +173,5 @@ export function mountAssembly(scene: HTMLElement) {
     );
     entranceObserver.observe(stage);
   }
+  return controls;
 }
