@@ -3596,6 +3596,10 @@ frame.onload = () => {
     if (!a) return;
     e.preventDefault();
     const href = a.getAttribute('href');
+    if(native && e.isTrusted && a.closest('[data-case-links],[data-case-feature]') && /^\/[a-z]{2}(?:-[A-Z]{2})?\/experience\/[a-z-]+\/[a-z-]+\/$/.test(href)){
+      window.open(new URL(href,siteOrigin).href,'_blank','noopener,noreferrer');
+      return;
+    }
     if (native && a.matches('a.experience-link')) {
       const job = currentPage().jobs?.[Number(a.dataset.jobIndex)];
       if (job) editDocument(job, false, document.body.classList.contains('wide'), true);
@@ -7798,7 +7802,7 @@ function enableVisualEditing(doc) {
     });
   }
   bind('.hero-copy', 0, 'intro-blocks', t('introduction', 'apresentação'));
-  bind('.hero-project', 0, 'cover', t('featured component', 'componente em destaque'));
+  bind('.hero-project:not([data-case-feature])', 0, 'cover', t('featured component', 'componente em destaque'));
 
   bind('.bio', 0, 'about', t('about', 'sobre'));
   bind('#contact .wrap', 0, 'contact', t('contact', 'contato'));

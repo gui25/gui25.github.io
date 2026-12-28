@@ -86,6 +86,7 @@
      <script>"use strict";(()=>{function d(e,a){for(let s of a){let t;try{t=new Intl.Locale(s)}catch{continue}let i=e.find(n=>n===t.baseName);if(i)return i;let c=t.language;if((c==="no"||c==="nn")&&(c="nb"),c==="zh"){let n=t.maximize().script==="Hant"?"zh-TW":"zh-CN";if(e.includes(n))return n}let u=e.find(n=>n.split("-")[0]===c);if(u)return u}return"en"}var o={read(e){try{return localStorage.getItem("profolio:"+(typeof document>"u"?"/":document.documentElement.dataset.root||"/")+e)}catch{return null}},save(e,a){try{localStorage.setItem("profolio:"+(typeof document>"u"?"/":document.documentElement.dataset.root||"/")+e,a)}catch{}}};var l=document.documentElement.dataset.root||"/";if(location.pathname===l||location.pathname===l+"index.html"){let e=document.documentElement.lang,a=Array.from(document.querySelectorAll('link[hreflang]:not([hreflang="x-default"])'),i=>i.hreflang),s=o.read("locale"),t=d(a,s?[s,...navigator.languages]:navigator.languages);t!==e&&location.replace(l+t+"/"+location.search+location.hash)}var m=document.documentElement,r=m.dataset.theme;if(r==="light"||r==="dark")if(m.dataset.siteTheme=r,o.read("theme-default")!==r)o.save("theme",r),o.save("theme-default",r);else{let e=o.read("theme");(e==="light"||e==="dark")&&(m.dataset.theme=e)}})();</script>
      <link rel="preload" as="font" type="font/woff2" href="/fonts/inter.woff2" crossorigin>
      <link rel="stylesheet" href="/style.css">
+     <link rel="stylesheet" href="/cases.css">
      <link rel="stylesheet" href="/listing.css">
 
      
@@ -115,7 +116,7 @@
       </div>
       <div class="description">
        
-       <p dir="auto">আমার তৈরি একটি ফিচার চালু হওয়ার পর ব্যবহারকারীদের সম্পৃক্ততা <bdi class="impact" dir="ltr">25%</bdi> বেড়েছে। প্রকল্পে Storybook-এর ব্যবহারও শুরু করেছি।</p><section role="group" data-case-links aria-label="Younner"><div><a lang="en" href="/en/experience/younner/feed-me/">Feed Me (EN) <span aria-hidden="true">↗</span></a><a lang="en" href="/en/experience/younner/grilo/">Grilo (EN) <span aria-hidden="true">↗</span></a><a lang="en" href="/en/experience/younner/sicredi/">Sicredi (EN) <span aria-hidden="true">↗</span></a></div></section>
+       <p dir="auto">আমার তৈরি একটি ফিচার চালু হওয়ার পর ব্যবহারকারীদের সম্পৃক্ততা <bdi class="impact" dir="ltr">25%</bdi> বেড়েছে। প্রকল্পে Storybook-এর ব্যবহারও শুরু করেছি।</p><section role="group" data-case-links aria-label="Younner"><div><a lang="en" href="/en/experience/younner/feed-me/"><b>Feed Me (EN)</b><small dir="ltr">React Native</small> <span aria-hidden="true">↗︎</span></a><a lang="en" href="/en/experience/younner/grilo/"><b>Grilo (EN)</b><small dir="ltr">React.js</small> <span aria-hidden="true">↗︎</span></a><a lang="en" href="/en/experience/younner/sicredi/"><b>Sicredi (EN)</b><small dir="ltr">React Native</small> <span aria-hidden="true">↗︎</span></a></div></section>
        <details open>
         <summary><span class="when-closed">বিস্তারিত দেখুন</span><span class="when-open">বিস্তারিত লুকান</span><span class="sr-only"> · Younner</span><svg class="icon plus" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
         <div class="job-details">

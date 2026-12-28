@@ -89,6 +89,7 @@
      <script>"use strict";(()=>{function d(e,a){for(let s of a){let t;try{t=new Intl.Locale(s)}catch{continue}let i=e.find(n=>n===t.baseName);if(i)return i;let c=t.language;if((c==="no"||c==="nn")&&(c="nb"),c==="zh"){let n=t.maximize().script==="Hant"?"zh-TW":"zh-CN";if(e.includes(n))return n}let u=e.find(n=>n.split("-")[0]===c);if(u)return u}return"en"}var o={read(e){try{return localStorage.getItem("profolio:"+(typeof document>"u"?"/":document.documentElement.dataset.root||"/")+e)}catch{return null}},save(e,a){try{localStorage.setItem("profolio:"+(typeof document>"u"?"/":document.documentElement.dataset.root||"/")+e,a)}catch{}}};var l=document.documentElement.dataset.root||"/";if(location.pathname===l||location.pathname===l+"index.html"){let e=document.documentElement.lang,a=Array.from(document.querySelectorAll('link[hreflang]:not([hreflang="x-default"])'),i=>i.hreflang),s=o.read("locale"),t=d(a,s?[s,...navigator.languages]:navigator.languages);t!==e&&location.replace(l+t+"/"+location.search+location.hash)}var m=document.documentElement,r=m.dataset.theme;if(r==="light"||r==="dark")if(m.dataset.siteTheme=r,o.read("theme-default")!==r)o.save("theme",r),o.save("theme-default",r);else{let e=o.read("theme");(e==="light"||e==="dark")&&(m.dataset.theme=e)}})();</script>
      <link rel="preload" as="font" type="font/woff2" href="/fonts/inter.woff2" crossorigin>
      <link rel="stylesheet" href="/style.css">
+     <link rel="stylesheet" href="/cases.css">
      <link rel="stylesheet" href="/listing.css">
 
      
@@ -120,7 +121,7 @@
    <div class="list-filter" role="search" hidden>
     <label><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
      <input id="list-query" type="search" aria-label="Search" placeholder="Search" autocomplete="off"></label>
-    <select id="list-tag" aria-label="Technologies"><option value="">All · Technologies</option><option dir="auto" value="Axios">Axios</option><option dir="auto" value="Gatsby">Gatsby</option><option dir="auto" value="Jest">Jest</option><option dir="auto" value="Next.js">Next.js</option><option dir="auto" value="Node.js">Node.js</option><option dir="auto" value="React">React</option><option dir="auto" value="React Native">React Native</option><option dir="auto" value="Redux">Redux</option><option dir="auto" value="Sass">Sass</option><option dir="auto" value="Storybook">Storybook</option><option dir="auto" value="Testing Library">Testing Library</option></select>
+    <select id="list-tag" aria-label="Technologies"><option value="">All · Technologies</option><option dir="auto" value="Axios">Axios</option><option dir="auto" value="Gatsby">Gatsby</option><option dir="auto" value="Jest">Jest</option><option dir="auto" value="Next.js">Next.js</option><option dir="auto" value="Node.js">Node.js</option><option dir="auto" value="React">React</option><option dir="auto" value="React Native">React Native</option><option dir="auto" value="React Testing Library">React Testing Library</option><option dir="auto" value="Redux">Redux</option><option dir="auto" value="SCSS">SCSS</option><option dir="auto" value="Storybook">Storybook</option><option dir="auto" value="styled-components">styled-components</option></select>
     <output aria-live="polite" dir="ltr">3 / 3</output>
    </div>
    <div class="list-empty" hidden><p>No results</p><button type="button" class="button secondary">Clear filters</button></div>
@@ -131,7 +132,7 @@
       </div>
       <div class="description">
        <h3 dir="auto">Frontend Engineer</h3>
-       <p dir="auto">I currently build interfaces for the audiovisual industry. I also help shape the front-end architecture and review code with the team.</p>
+       <p dir="auto">I work on front-end architecture, component libraries and code reviews for international teams. My current focus is audiovisual technology and professional audio systems.</p>
        <details >
         <summary><span class="when-closed">Show details</span><span class="when-open">Hide details</span><span class="sr-only"> · CI&amp;T</span><svg class="icon plus" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
         <div class="job-details">
@@ -140,19 +141,19 @@
         </div>
        </details>
       </div>
-     </article><article class="position" data-tags="[&quot;React&quot;,&quot;React Native&quot;,&quot;Next.js&quot;,&quot;Redux&quot;,&quot;Sass&quot;,&quot;Testing Library&quot;]">
+     </article><article class="position" data-tags="[&quot;React&quot;,&quot;React Native&quot;,&quot;Next.js&quot;,&quot;Redux&quot;,&quot;SCSS&quot;,&quot;styled-components&quot;,&quot;React Testing Library&quot;]">
       <div class="company">
        <h2><a class="company-page" href="/en/experience/raro-labs/"><bdi>Raro Labs</bdi> <span aria-hidden="true" class="go">↗</span></a></h2>
        <p class="dates"><time datetime="2021-09">Sep 2021</time> <span>–</span> <time datetime="2025-04">Apr 2025</time></p>
       </div>
       <div class="description">
        <h3 dir="auto">Frontend Engineer</h3>
-       <p dir="auto">I improved the performance of critical features by <bdi class="impact" dir="ltr">45%</bdi> in web and mobile applications.</p><section role="group" data-case-links aria-label="Raro Labs"><div><a lang="en" href="/en/experience/raro-labs/neon/">Neon <span aria-hidden="true">↗</span></a><a lang="en" href="/en/experience/raro-labs/bmg-money/">BMG Money <span aria-hidden="true">↗</span></a><a lang="en" href="/en/experience/raro-labs/ivcm/">Instituto Votorantim <span aria-hidden="true">↗</span></a></div></section>
+       <p dir="auto">I improved performance by <bdi class="impact" dir="ltr">45%</bdi> on critical web and mobile features. I also led front-end work with a US team on a dollar-denominated investment integration.</p><section role="group" data-case-links aria-label="Raro Labs"><div><a lang="en" href="/en/experience/raro-labs/neon/"><b>Neon</b><small dir="ltr">Next.js · React Native</small> <span aria-hidden="true">↗︎</span></a><a lang="en" href="/en/experience/raro-labs/grupo-zelo/"><b>Grupo Zelo</b><small dir="ltr">Next.js</small> <span aria-hidden="true">↗︎</span></a><a lang="en" href="/en/experience/raro-labs/du-beneficios/"><b>Du Benefícios</b><small dir="ltr">React Native</small> <span aria-hidden="true">↗︎</span></a><a lang="en" href="/en/experience/raro-labs/bmg-money/"><b>BMG Money</b><small dir="ltr">React.js · Redux</small> <span aria-hidden="true">↗︎</span></a><a lang="en" href="/en/experience/raro-labs/ivcm/"><b>Instituto Votorantim</b><small dir="ltr">React.js</small> <span aria-hidden="true">↗︎</span></a></div></section>
        <details >
         <summary><span class="when-closed">Show details</span><span class="when-open">Hide details</span><span class="sr-only"> · Raro Labs</span><svg class="icon plus" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
         <div class="job-details">
-         <ul><li>Worked with designers and product owners to turn requirements into React, Next.js and React Native interfaces.</li><li>Used Sass and styled-components for styling and tested user interactions with Jest and React Testing Library.</li></ul>
-         <p class="job-stack" dir="ltr" translate="no">React · React Native · Next.js · Redux · Sass · Testing Library</p>
+         <ul><li>Served as Neon’s main front-end contact during the ConsigaMais+ handover. Mapped APIs and worked with UX/UI across React Native and Next.js.</li><li>Coordinated parallel React.js workstreams to deliver the Instituto Votorantim climate risk platform in time for COP28.</li></ul>
+         <p class="job-stack" dir="ltr" translate="no">React · React Native · Next.js · Redux · SCSS · styled-components · React Testing Library</p>
         </div>
        </details>
       </div>
@@ -163,11 +164,11 @@
       </div>
       <div class="description">
        <h3 dir="auto">Full Stack Engineer</h3>
-       <p dir="auto">A feature I delivered increased user engagement by <bdi class="impact" dir="ltr">25%</bdi>. I also introduced Storybook to the project.</p><section role="group" data-case-links aria-label="Younner"><div><a lang="en" href="/en/experience/younner/feed-me/">Feed Me <span aria-hidden="true">↗</span></a><a lang="en" href="/en/experience/younner/grilo/">Grilo <span aria-hidden="true">↗</span></a><a lang="en" href="/en/experience/younner/sicredi/">Sicredi <span aria-hidden="true">↗</span></a></div></section>
+       <p dir="auto">A feature I delivered increased user engagement by <bdi class="impact" dir="ltr">25%</bdi>. I also introduced Storybook to the project.</p><section role="group" data-case-links aria-label="Younner"><div><a lang="en" href="/en/experience/younner/feed-me/"><b>Feed Me</b><small dir="ltr">React Native</small> <span aria-hidden="true">↗︎</span></a><a lang="en" href="/en/experience/younner/grilo/"><b>Grilo</b><small dir="ltr">React.js</small> <span aria-hidden="true">↗︎</span></a><a lang="en" href="/en/experience/younner/sicredi/"><b>Sicredi</b><small dir="ltr">React Native</small> <span aria-hidden="true">↗︎</span></a></div></section>
        <details >
         <summary><span class="when-closed">Show details</span><span class="when-open">Hide details</span><span class="sr-only"> · Younner</span><svg class="icon plus" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
         <div class="job-details">
-         <ul><li>Built static pages with Gatsby and integrated APIs using Axios.</li><li>Migrated legacy React code to hooks and introduced design tokens to keep styles consistent.</li></ul>
+         <ul><li>Helped start Feed Me in React Native and designed mobile improvements for Sicredi. Built React.js registration interfaces for prospective Grilo drivers.</li><li>Migrated legacy React components to Hooks, introduced design tokens and integrated APIs using Axios.</li></ul>
          <p class="job-stack" dir="ltr" translate="no">React · React Native · Next.js · Node.js · Gatsby · Axios</p>
         </div>
        </details>
@@ -260,7 +261,7 @@
      <div class="modal-heading"><h2 id="reach-title">Let’s talk.</h2>
       <form method="dialog"><button class="icon-button" aria-label="Close"><svg class="icon close" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
      </div>
-     <p>Have a role in mind? Send me a few details about the team and the project.</p><div class="contact-actions">
+     <p>Building a web or mobile product? Tell me about the team, the role and the technical challenge.</p><div class="contact-actions">
       <div class="mail-pair">
        <a href="mailto:gui25ber@gmail.com" aria-label="Send email · gui25ber@gmail.com"><svg class="icon email" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.25" y="4.5" width="19.5" height="15" rx="2.7"/><path d="m3 6 8 6c.6.4 1.4.4 2 0l8-6"/></svg> <bdi>gui25ber@gmail.com</bdi></a>
        <button class="icon-button" data-copy="gui25ber@gmail.com" data-success="Email address copied" aria-label="Copy email address"><svg class="icon copy" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></svg><svg class="icon check" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>

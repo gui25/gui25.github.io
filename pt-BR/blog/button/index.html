@@ -32,6 +32,7 @@
      <script>"use strict";(()=>{function d(e,a){for(let s of a){let t;try{t=new Intl.Locale(s)}catch{continue}let i=e.find(n=>n===t.baseName);if(i)return i;let c=t.language;if((c==="no"||c==="nn")&&(c="nb"),c==="zh"){let n=t.maximize().script==="Hant"?"zh-TW":"zh-CN";if(e.includes(n))return n}let u=e.find(n=>n.split("-")[0]===c);if(u)return u}return"en"}var o={read(e){try{return localStorage.getItem("profolio:"+(typeof document>"u"?"/":document.documentElement.dataset.root||"/")+e)}catch{return null}},save(e,a){try{localStorage.setItem("profolio:"+(typeof document>"u"?"/":document.documentElement.dataset.root||"/")+e,a)}catch{}}};var l=document.documentElement.dataset.root||"/";if(location.pathname===l||location.pathname===l+"index.html"){let e=document.documentElement.lang,a=Array.from(document.querySelectorAll('link[hreflang]:not([hreflang="x-default"])'),i=>i.hreflang),s=o.read("locale"),t=d(a,s?[s,...navigator.languages]:navigator.languages);t!==e&&location.replace(l+t+"/"+location.search+location.hash)}var m=document.documentElement,r=m.dataset.theme;if(r==="light"||r==="dark")if(m.dataset.siteTheme=r,o.read("theme-default")!==r)o.save("theme",r),o.save("theme-default",r);else{let e=o.read("theme");(e==="light"||e==="dark")&&(m.dataset.theme=e)}})();</script>
      <link rel="preload" as="font" type="font/woff2" href="/fonts/inter.woff2" crossorigin>
      <link rel="stylesheet" href="/style.css">
+     
      <link rel="stylesheet" href="/reader.css">
 
      
@@ -174,7 +175,7 @@
      <div class="modal-heading"><h2 id="reach-title">Vamos conversar?</h2>
       <form method="dialog"><button class="icon-button" aria-label="Fechar"><svg class="icon close" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
      </div>
-     <p>Tem uma oportunidade em mente? Me conte um pouco sobre a equipe e o projeto.</p><div class="contact-actions">
+     <p>Está montando uma equipe web ou mobile? Conte um pouco sobre a vaga, o time e o desafio técnico.</p><div class="contact-actions">
       <div class="mail-pair">
        <a href="mailto:gui25ber@gmail.com" aria-label="Enviar e-mail · gui25ber@gmail.com"><svg class="icon email" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.25" y="4.5" width="19.5" height="15" rx="2.7"/><path d="m3 6 8 6c.6.4 1.4.4 2 0l8-6"/></svg> <bdi>gui25ber@gmail.com</bdi></a>
        <button class="icon-button" data-copy="gui25ber@gmail.com" data-success="E-mail copiado" aria-label="Copiar e-mail"><svg class="icon copy" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></svg><svg class="icon check" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>

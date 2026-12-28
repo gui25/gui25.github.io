@@ -990,7 +990,14 @@ export function applyPage(
     ? page.projects
     : page.projects.filter((item) => item.title.trim());
   const first = displayedProjects[0];
-  if (feature) {
+  const keepCase =
+    feature?.hasAttribute('data-case-feature') &&
+    first?.page === 'vertice' &&
+    !page.image &&
+    !first?.cardBlock &&
+    page.jobs?.some((j) => j.company === 'Raro Labs' && !j.draft);
+  if (feature && !keepCase) {
+    feature.removeAttribute('data-case-feature');
     feature.hidden = !first && !page.image;
     feature.closest('.hero-inner')?.classList.toggle('no-player', feature.hidden);
     const caption = feature.querySelector(':scope > div:last-child:not(.art)');
