@@ -119,7 +119,7 @@ for (const [type, en, pt, fields, alt] of [
     'i18n',
     'Translations',
     'Traduções',
-    [field('language', 'Locale', 'Idioma', 'pt-BR')],
+    [field('language', 'Locale', 'Idioma', 'en')],
     { language: 'ar' },
   ],
   [

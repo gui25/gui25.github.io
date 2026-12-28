@@ -1316,6 +1316,11 @@ try {
 }
 if (cloud) {
   base = lastBase();
+  if (!hasDraft && native && document.documentElement.dataset.personal) {
+    const initial = await fetch('./initial.json', { cache: 'no-store' });
+    if (!initial.ok) throw Error('Missing initial profile');
+    data = normalize(await initial.json());
+  }
   await pullDraft(true);
 }
 if (native) {

@@ -93,6 +93,9 @@ export function fromExample(doc, page) {
     contactText: get('#contact .wrap > p'),
     skills: all(doc, '.technologies li').map((n) => n.textContent.trim()),
     jobs: all(doc, '.position').map((n) => ({
+      ...(n.querySelector('.company-page')
+        ? { slug: n.querySelector('.company-page').getAttribute('href').split('/').at(-2) }
+        : {}),
       company: n.querySelector('.company bdi').textContent,
       title: n.querySelector('.description h4').textContent,
       description: n.querySelector('.description > p').textContent,
