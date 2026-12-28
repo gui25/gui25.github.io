@@ -22,7 +22,7 @@ interface Score {
 
 const scores: Score[] = [
   {
-    // Horizon · Dmaj9 — A6/9 — Bm9 — Gmaj9
+    // Studio · Dmaj9 — A6/9 — Bm9 — Gmaj9
     chords: [
       [38, 45, 54, 61, 64],
       [45, 52, 59, 61, 66],
@@ -58,7 +58,7 @@ const scores: Score[] = [
     echo: 0.75,
   },
   {
-    // Tide · rolling harp figures over open fifths
+    // Palette · rolling harp figures over open fifths
     chords: [
       [41, 48, 57, 64, 67],
       [36, 43, 55, 59, 62],
@@ -107,7 +107,7 @@ const scores: Score[] = [
     echo: 0.375,
   },
   {
-    // Nocturne · F-sharp minor, with a quiet octave above the sustained notes
+    // Preview · F-sharp minor, with a quiet octave above the sustained notes
     chords: [
       [42, 49, 57, 61, 68],
       [38, 45, 54, 61, 64],
