@@ -97,7 +97,7 @@ export function fromExample(doc, page) {
         ? { slug: n.querySelector('.company-page').getAttribute('href').split('/').at(-2) }
         : {}),
       company: n.querySelector('.company bdi').textContent,
-      title: n.querySelector('.description h4').textContent,
+      title: n.querySelector('.description h4,.description h3').textContent,
       description: n.querySelector('.description > p').textContent,
     })),
     projects: all(doc, '#portfolio .story').map((n) => ({
@@ -444,12 +444,92 @@ function clearJobExtras(item, fresh = false) {
   if (item.hasAttribute('data-tags')) item.dataset.tags = '[]';
 }
 
-function renderJobs(doc, jobs, preview) {
+// Use the same relationship rules in the Studio, the live page and server HTML.
+export function relatedProjects(el, projects, job, lang) {
+  if (!job?.id || job.draft) return;
+  const cards = (projects || []).flatMap((project) => {
+    if (
+      project.experienceId !== job.id ||
+      !project.showInExperience ||
+      !project.title?.trim() ||
+      project.draft
+    )
+      return [];
+    const href = projectLink(project, lang);
+    if (!href) return [];
+    return [
+      el('a', { href }, [
+        el('b', { dir: 'auto' }, [project.title]),
+        ...(project.stack ? [el('small', { dir: 'auto' }, [project.stack])] : []),
+        el('span', { 'aria-hidden': 'true' }, ['↗']),
+      ]),
+    ];
+  });
+  if (cards.length)
+    return el(
+      'section',
+      { role: 'group', 'data-case-links': '', 'aria-label': job.company || job.title || '' },
+      [el('div', {}, cards)],
+    );
+}
+
+export function stackTags(project) {
+  return (
+    project.stack
+      ?.split(/[,·]/)
+      .map((tag) => tag.trim())
+      .filter(Boolean) || []
+  );
+}
+
+export function projectMeta(el, jobs, project, lang) {
+  const job =
+    project.experienceId &&
+    jobs?.find(
+      (j) =>
+        j.id === project.experienceId &&
+        j.slug &&
+        !j.draft &&
+        (j.company?.trim() || j.title?.trim()),
+    );
+  if (!project.stack && !job) return;
+  return el('div', { 'data-project-meta': '' }, [
+    ...(project.stack ? [el('bdi', {}, [project.stack])] : []),
+    ...(job
+      ? [
+          el('a', { href: '/' + lang + '/experience/' + job.slug + '/', dir: 'auto' }, [
+            job.company || job.title,
+          ]),
+        ]
+      : []),
+  ]);
+}
+
+export function elementFactory(doc) {
+  return (tag, attributes, children) => {
+    const node = doc.createElement(tag);
+    for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+    node.append(...children);
+    return node;
+  };
+}
+
+function renderJobs(doc, jobs, preview, projects) {
   const timeline = doc.querySelector('#experience .timeline, .listing .timeline');
   if (!timeline || !jobs) return;
+  const showProjects = (item, job) => {
+    if (!projects) return;
+    item.querySelector('[data-case-links]')?.remove();
+    const links = relatedProjects(elementFactory(doc), projects, job, doc.documentElement.lang);
+    if (links) item.querySelector('.description')?.append(links);
+  };
   const originals = all(timeline, '.position');
   if (timeline.hasAttribute('data-experience-list')) {
-    for (const item of originals) applyJob(item, jobs[Number(item.dataset.jobIndex)], 'icon');
+    for (const item of originals) {
+      const job = jobs[Number(item.dataset.jobIndex)];
+      applyJob(item, job, 'icon');
+      showProjects(item, job);
+    }
     return;
   }
   const home = !!timeline.closest('#experience');
@@ -463,6 +543,7 @@ function renderJobs(doc, jobs, preview) {
       if (preview) item.dataset.jobIndex = String(index);
       item.toggleAttribute('data-print-only', home && index >= 3);
       applyJob(item, job);
+      showProjects(item, job);
       if (job.slug || preview) {
         const link = doc.createElement('a');
         link.dataset.jobIndex = index;
@@ -856,7 +937,7 @@ export function applyPage(
     );
     stack.parentElement.hidden = !page.skills.length;
   }
-  renderJobs(doc, page.jobs, preview);
+  renderJobs(doc, page.jobs, preview, page.projects);
   // Removing the final row must not leave dead links or template content.
   for (const [id, rows] of [
     ['experience', page.jobs],
@@ -875,9 +956,11 @@ export function applyPage(
   }
   const art = (node, p) => {
     if (!node) return;
-    if (p.image) {
+    if (p.image || p.cover) {
       const img = doc.createElement('img');
-      img.src = p.image;
+      img.src = p.image || origin + p.cover;
+      img.loading = 'lazy';
+      img.decoding = 'async';
       img.alt = '';
       node.replaceChildren(img);
     } else {
@@ -992,10 +1075,11 @@ export function applyPage(
   const first = displayedProjects[0];
   const keepCase =
     feature?.hasAttribute('data-case-feature') &&
-    first?.page === 'vertice' &&
+    first?.page === 'neon' &&
     !page.image &&
     !first?.cardBlock &&
-    page.jobs?.some((j) => j.company === 'Raro Labs' && !j.draft);
+    !first.image;
+  if (keepCase) write(feature.querySelector('bdi'), first.title);
   if (feature && !keepCase) {
     feature.removeAttribute('data-case-feature');
     feature.hidden = !first && !page.image;
@@ -1031,6 +1115,21 @@ export function applyPage(
           else node.removeAttribute('href');
           write(node.querySelector(':scope > :is(h2,h3)'), p.title);
           write(node.querySelector(':scope > p'), p.description);
+          if (p.stack !== undefined) {
+            node.querySelector('.story-tags')?.remove();
+            const tags = stackTags(p);
+            node.dataset.tags = JSON.stringify(tags);
+            if (tags.length) {
+              const el = elementFactory(doc);
+              node.append(
+                el(
+                  'span',
+                  { class: 'story-tags' },
+                  tags.map((tag) => el('bdi', {}, [tag])),
+                ),
+              );
+            }
+          }
           if (preview) node.dataset.project = String(i);
           return projectVisual(node, p, target, i);
         },
@@ -1103,12 +1202,18 @@ export function applyPage(
   if (q('[data-studio-experience]')) {
     const job = page.jobs?.find((j) => j.slug && path === root + 'experience/' + j.slug + '/');
     if (job?.body) paintBody(q('.prose'), job);
+    q('[data-case-links]')?.remove();
+    const links = relatedProjects(elementFactory(doc), page.projects, job, lang);
+    if (links) q('[data-studio-experience]').append(links);
   }
   if (detail && q('#entry-title')) {
     write(q('#entry-title'), detail.title);
     write(q('.deck'), detail.description);
     if (project) {
       art(q('.reading > .art'), project);
+      q('[data-project-meta]')?.remove();
+      const meta = projectMeta(elementFactory(doc), page.jobs, project, lang);
+      if (meta) (q('.deck') || q('#entry-title')).after(meta);
       const external = externalURL(project.url);
       if (
         project.page &&
@@ -1182,6 +1287,10 @@ export function applyPage(
       deck.className = 'deck';
       deck.textContent = selected.description;
       pane.append(deck);
+    }
+    if (portfolio) {
+      const meta = projectMeta(elementFactory(doc), page.jobs, selected, lang);
+      if (meta) pane.append(meta);
     }
     if (portfolio && externalURL(selected.url)) {
       const link = doc.createElement('a');

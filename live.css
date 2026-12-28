@@ -1591,3 +1591,30 @@ main:has(.studio-insert) {
       background-color 0.2s;
   }
 }
+
+[data-project-meta] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-block: 1rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+[data-project-meta] a {
+  color: var(--hot);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+[data-case-links] a {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.reading > [data-case-links] {
+  max-width: 46rem;
+  margin-inline: auto;
+}
+@media print {
+  [data-case-links] {
+    display: none;
+  }
+}

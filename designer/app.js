@@ -99,9 +99,9 @@ async function catalog(lang) {
         signal: AbortSignal.timeout(6000),
       });
       if (!res.ok) continue;
-      const { portfolio = [], blog = [], guides = [] } = await res.json();
+      const { portfolio = [], blog = [], guides = [], legacyProjects = [] } = await res.json();
       if (!Array.isArray(portfolio) || !Array.isArray(blog) || !Array.isArray(guides)) continue;
-      const value = { portfolio, blog, guides };
+      const value = { portfolio, blog, guides, legacyProjects };
       catalogs.set(lang, value);
       return value;
     } catch {
@@ -112,6 +112,49 @@ async function catalog(lang) {
 }
 const publicURL = () => new URL('/' + currentPage().lang + '/', siteOrigin).href;
 let seeded = false;
+function portfolioSeed(library) {
+  return library.portfolio
+    .slice(0, 12)
+    .map(({ slug, title, description, experienceId, showInExperience, stack, cover }) => ({
+      page: slug,
+      cover,
+      title,
+      description,
+      image: '',
+      url: '',
+      experienceId,
+      showInExperience,
+      stack,
+    }));
+}
+async function upgradeExamples(view) {
+  // Preserve drafts with even a single edited, moved or deleted sample.
+  if (
+    view.projects.length !== 3 ||
+    !view.projects.every(
+      (p) =>
+        p.page &&
+        !p.image &&
+        !p.url &&
+        Object.keys(p).every((key) =>
+          ['page', 'title', 'description', 'image', 'url'].includes(key),
+        ),
+    )
+  )
+    return;
+  const library = await catalog(view.lang);
+  if (
+    library?.legacyProjects?.length === 3 &&
+    library.portfolio.length &&
+    view.projects.every((p, i) => {
+      const old = library.legacyProjects[i];
+      return p.page === old.slug && p.title === old.title && p.description === old.description;
+    })
+  ) {
+    ensureJobAddresses(view.jobs);
+    view.projects = portfolioSeed(library);
+  }
+}
 async function preparePage(view) {
   if (!native || view.jobs) return view;
   const [doc, library] = await Promise.all([template(view.lang), catalog(view.lang)]);
@@ -127,6 +170,13 @@ async function preparePage(view) {
     // and reserve the HTTPS-only URL field for external destinations.
     seed.email =
       doc.querySelector('#contact a[href^="mailto:"]')?.getAttribute('href')?.slice(7) || '';
+    if (library?.portfolio.length) seed.projects = portfolioSeed(library);
+    if (doc.querySelector('#experience a[href="/' + view.lang + '/experience/"]')) {
+      const experience = await template(view.lang, false, 'experience');
+      const jobs = native.fromExample(experience, view).jobs;
+      if (jobs.length > seed.jobs.length) seed.jobs = jobs;
+    }
+    ensureJobAddresses(seed.jobs);
     for (const project of seed.projects) {
       const slug = native.pageSlug(project, siteOrigin, view.lang);
       if (slug) {
@@ -146,8 +196,11 @@ async function preparePage(view) {
 }
 async function prepareSite(model) {
   if (!native || !model) return model;
-  for (const view of [model, ...Object.values(model.translations || {})])
-    if (!view.jobs) await preparePage(view);
+  await Promise.all(
+    [model, ...Object.values(model.translations || {})].map((view) =>
+      view.jobs ? upgradeExamples(view) : preparePage(view),
+    ),
+  );
   return normalize(model);
 }
 
@@ -482,6 +535,8 @@ async function experiencePage(entry) {
   }
   el('p', header).className = 'deck';
   el('div', article).className = 'prose measure';
+  const links = native.relatedProjects(native.elementFactory(doc), page.projects, entry, page.lang);
+  if (links) article.append(links);
   doc.documentElement.dataset.root = siteOrigin + '/';
   return doc;
 }
@@ -642,8 +697,37 @@ function openProperties(item, isPost = false, isJob = false, after = () => {}) {
     control.value = value;
     return control;
   }
-  let motion, sampleImage;
+  let motion, sampleImage, experience, feature, stack;
   if (project) {
+    const jobs = ensureJobAddresses(snapshot(page.jobs || []));
+    experience = el('select', el('label', form, t('Linked experience', 'Experiência vinculada')));
+    experience.id = 'properties-experience';
+    experience.style.cssText =
+      'width:100%;min-width:0;max-width:100%;min-height:44px;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:10px;font-size:16px;padding:8px';
+    experience.add(new Option(t('No experience', 'Sem vínculo'), ''));
+    for (const job of jobs) {
+      const name = [job.company, job.title].filter(Boolean).join(' · ');
+      if (name) experience.add(new Option(name, job.id));
+    }
+    experience.value = item.experienceId || '';
+    if (experience.selectedIndex < 0) experience.value = '';
+    const label = el(
+      'label',
+      form,
+      t('Also show this project in the experience', 'Mostrar este projeto também na experiência'),
+    );
+    label.className = 'toggle';
+    feature = el('input', label);
+    feature.id = 'properties-show-in-experience';
+    feature.type = 'checkbox';
+    feature.checked = !!experience.value && item.showInExperience === true;
+    feature.disabled = !experience.value;
+    experience.onchange = () => {
+      feature.disabled = !experience.value;
+      if (feature.disabled) feature.checked = false;
+    };
+    stack = field('stack', t('Technology stack', 'Tecnologias'), 240, item.stack || '');
+    stack.placeholder = 'TypeScript · React';
     motion = el(
       'select',
       el('label', form, t('Project card animation', 'Animação do cartão do projeto')),
@@ -664,13 +748,14 @@ function openProperties(item, isPost = false, isJob = false, after = () => {}) {
     const initial = el('span', card, Array.from(item.title.trim())[0] || '✦');
     const img = el('img', card);
     img.alt = '';
-    const fallback =
-      fixed &&
-      templates
-        .get(page.lang)
-        ?.querySelector(
-          '#portfolio .story[href="/' + page.lang + '/portfolio/' + source + '/"] .art img',
-        )?.src;
+    const fallback = item.cover
+      ? new URL(item.cover, siteOrigin).href
+      : fixed &&
+        templates
+          .get(page.lang)
+          ?.querySelector(
+            '#portfolio .story[href="/' + page.lang + '/portfolio/' + source + '/"] .art img',
+          )?.src;
     sampleImage = (value) => {
       const src = value || fallback;
       initial.hidden = !!src;
@@ -910,6 +995,16 @@ function openProperties(item, isPost = false, isJob = false, after = () => {}) {
     if (company && company.value !== item.company) patch.company = company.value;
     if (icon !== item.icon) patch.icon = icon || undefined;
     if (image !== item.image) patch.image = image;
+    if (project) {
+      if (
+        experience.value !== (item.experienceId || '') ||
+        feature.checked !== !!item.showInExperience
+      ) {
+        patch.experienceId = experience.value || undefined;
+        patch.showInExperience = experience.value ? feature.checked : undefined;
+      }
+      if (stack.value.trim() !== (item.stack || '')) patch.stack = stack.value.trim() || undefined;
+    }
     if (motion && motion.value !== (item.cardMotion || 'auto'))
       patch.cardMotion = motion.value === 'auto' ? undefined : motion.value;
     if (link && link.value !== initialLink) patch.url = link.value;
@@ -959,7 +1054,7 @@ function openProperties(item, isPost = false, isJob = false, after = () => {}) {
       for (const [key, value] of Object.entries(patch))
         if (value === undefined) delete target[key];
         else target[key] = value;
-      if (isJob) ensureJobAddresses(view.jobs);
+      if (isJob || patch.experienceId) ensureJobAddresses(view.jobs);
       return target;
     };
     try {
@@ -987,6 +1082,7 @@ function openProperties(item, isPost = false, isJob = false, after = () => {}) {
   modal.onclose = () => modal.remove();
   modal.showModal();
 }
+let replacingDocument = false;
 function editDocument(item, isPost = false, previewOnly = false, isJob = false) {
   if (isJob) ensureJobAddresses(currentPage().jobs);
   const lang = currentPage().lang;
@@ -1092,6 +1188,16 @@ function editDocument(item, isPost = false, previewOnly = false, isJob = false) 
         } else {
           const body = doc.querySelector('.prose');
           if (!body) return;
+          if ('stack' in patch || 'experienceId' in patch) {
+            doc.querySelector('[data-project-meta]')?.remove();
+            const meta = native.projectMeta(
+              native.elementFactory(doc),
+              currentPage().jobs,
+              item,
+              lang,
+            );
+            if (meta) doc.querySelector('.deck')?.after(meta);
+          }
           if ('image' in patch) {
             const old = body.parentElement.querySelector(':scope > .art');
             if (!item.image) old?.remove();
@@ -1107,7 +1213,7 @@ function editDocument(item, isPost = false, previewOnly = false, isJob = false) 
           }
           if ('url' in patch) {
             const summary = doc.querySelector('.deck');
-            const old = summary?.nextElementSibling;
+            const old = summary?.parentElement.querySelector('a.button.secondary');
             if (old?.matches('a.button.secondary')) old.remove();
             if (item.url && summary) {
               const link = doc.createElement('a');
@@ -1225,6 +1331,36 @@ function editDocument(item, isPost = false, previewOnly = false, isJob = false) 
     },
   });
   const composer = $('composer');
+  // Stay inside the editor when navigating between projects and roles.
+  composer?.querySelector('.doc-surface')?.addEventListener('load', (event) => {
+    event.currentTarget.contentDocument?.addEventListener(
+      'click',
+      (e) => {
+        const link = e.target.closest('[data-case-links] a,[data-project-meta] a');
+        if (!link) return;
+        const href = link.getAttribute('href');
+        const page = currentPage();
+        const job = !!link.closest('[data-project-meta]');
+        const destination = job
+          ? page.jobs?.find((j) => j.slug && '/' + lang + '/experience/' + j.slug + '/' === href)
+          : page.projects.find((p) => native.projectLink(p, lang) === href);
+        if (!destination) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        replacingDocument = true;
+        composer.addEventListener(
+          'close',
+          () => {
+            replacingDocument = false;
+            editDocument(destination, false, previewOnly, job);
+          },
+          { once: true },
+        );
+        composer.close();
+      },
+      true,
+    );
+  });
   if (composer) composer.dataset.route = 'edit/' + collection + '/' + documentKey(item, collection);
 }
 function startTransfer() {
@@ -2161,6 +2297,7 @@ function duplicatePage(key, item) {
       }
       if (source) copy.url = '';
       delete copy.page;
+      delete copy.blockPreviews;
     }
   }
   items.unshift(copy);
@@ -2356,7 +2493,8 @@ function installNavigation() {
   };
   const activePath = () => layers.at(-1)?.path || root();
   const sync = () => {
-    if (syncing) return;
+    // Replace a related document in the same history slot.
+    if (syncing || replacingDocument) return;
     const opened = Array.from(document.querySelectorAll('body > dialog[open]'));
     const oldDepth = layers.length;
     for (let i = layers.length - 1; i >= 0; i--)
@@ -3380,7 +3518,12 @@ function decorateCollection(doc, page, section, listing) {
         menu.hidePopover();
         fn();
       });
-    option(t('Page properties', 'Propriedades da página'), () => openProperties(item, post, job));
+    option(
+      !job && !post
+        ? t('Experience & properties', 'Experiência e propriedades')
+        : t('Page properties', 'Propriedades da página'),
+      () => openProperties(item, post, job),
+    );
     if (!job && !post)
       option(t('Change component', 'Trocar componente'), () => componentPicker(item));
     const previous = ordered.findLastIndex(({ card }, i) => i < at && !card.hidden);
@@ -3596,8 +3739,10 @@ frame.onload = () => {
     if (!a) return;
     e.preventDefault();
     const href = a.getAttribute('href');
-    if(native && e.isTrusted && a.closest('[data-case-links],[data-case-feature]') && /^\/[a-z]{2}(?:-[A-Z]{2})?\/experience\/[a-z-]+\/[a-z-]+\/$/.test(href)){
-      window.open(new URL(href,siteOrigin).href,'_blank','noopener,noreferrer');
+    if (native && a.closest('[data-case-links],[data-case-feature]')) {
+      const page = currentPage();
+      const project = page.projects.find((p) => native.projectLink(p, page.lang) === href);
+      if (project) editDocument(project, false, document.body.classList.contains('wide'));
       return;
     }
     if (native && a.matches('a.experience-link')) {
@@ -7802,7 +7947,12 @@ function enableVisualEditing(doc) {
     });
   }
   bind('.hero-copy', 0, 'intro-blocks', t('introduction', 'apresentação'));
-  bind('.hero-project:not([data-case-feature])', 0, 'cover', t('featured component', 'componente em destaque'));
+  bind(
+    '.hero-project:not([data-case-feature])',
+    0,
+    'cover',
+    t('featured component', 'componente em destaque'),
+  );
 
   bind('.bio', 0, 'about', t('about', 'sobre'));
   bind('#contact .wrap', 0, 'contact', t('contact', 'contato'));

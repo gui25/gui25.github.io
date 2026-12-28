@@ -774,6 +774,10 @@ function profile(data, budget) {
         'body',
         'mdx',
         'blockPreviews',
+        'cover',
+        'experienceId',
+        'showInExperience',
+        'stack',
         'cardMotion',
         'cardBlock',
         'media',
@@ -782,6 +786,21 @@ function profile(data, budget) {
         'slug',
         'seo',
       ]);
+      if (project.cover !== undefined)
+        assert(
+          typeof project.cover === 'string' &&
+            /^\/(?:cases|neon|portfolio|covers)\/[a-z0-9-]{1,100}\.(?:jpe?g|webp|png)$/.test(
+              project.cover,
+            ),
+          'Invalid project cover.',
+        );
+      claim(project.experienceId, new Set());
+      if (project.showInExperience !== undefined)
+        assert(
+          typeof project.showInExperience === 'boolean' &&
+            (!project.showInExperience || project.experienceId),
+          'Choose an experience before featuring a project.',
+        );
       if (project.cardMotion !== undefined)
         assert(
           ['auto', 'none', 'lift', 'zoom', 'tilt'].includes(project.cardMotion),
@@ -804,6 +823,16 @@ function profile(data, budget) {
       }
       if (project.seo !== undefined) record(project.seo, ['title', 'description']);
       return {
+        ...(project.cover ? { cover: project.cover } : {}),
+        ...(project.experienceId
+          ? {
+              experienceId: project.experienceId,
+              showInExperience: project.showInExperience === true,
+            }
+          : {}),
+        ...(project.stack !== undefined
+          ? { stack: text(project.stack, 240, 'technology stack') }
+          : {}),
         ...(project.cardMotion !== undefined ? { cardMotion: project.cardMotion } : {}),
         ...(project.cardBlock !== undefined
           ? { cardBlock: readInstance(project.cardBlock, budget, library) }
@@ -1027,7 +1056,14 @@ export function publicContent(data) {
       );
     }
     if (view.sections?.some((s) => s.id === 'demo' && s.content)) delete view.webAudio;
-    for (const project of view.projects) if (project.cardBlock) project.image = '';
+    for (const project of view.projects) {
+      if (project.cardBlock) project.image = '';
+      // A hidden or deleted role must never remove its projects or expose its ID.
+      if (project.experienceId && !view.jobs?.some((job) => job.id === project.experienceId)) {
+        delete project.experienceId;
+        delete project.showInExperience;
+      }
+    }
     const noIntro = view.sections?.some((s) => s.id === 'intro' && s.hidden);
     if (view.introBlocks)
       view.introBlocks = view.introBlocks.filter(
