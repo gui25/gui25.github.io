@@ -874,9 +874,21 @@ function profile(data, budget) {
 
 export function normalize(data) {
   assert(data && typeof data === 'object' && !Array.isArray(data), 'Invalid portfolio format.');
-  const { translations, posts, favicon, trash, ...primary } = data;
+  const { translations, posts, favicon, portrait, trash, ...primary } = data;
   const budget = { size: 0 };
   const page = profile(primary, budget);
+  if (portrait !== undefined) {
+    record(portrait, ['src', 'effect']);
+    assert(
+      typeof portrait.src === 'string' &&
+        ['inspect', 'orbit', 'pixel', 'prism', 'none'].includes(portrait.effect),
+      'Invalid portrait.',
+    );
+    const src = portrait.src === 'original' ? 'original' : checkImage(portrait.src);
+    budget.size += src.length;
+    assert(budget.size <= totalLimit, 'Keep encoded images under 12 MiB in total.');
+    page.portrait = { src, effect: portrait.effect };
+  }
   if (favicon !== undefined) {
     assert(typeof favicon === 'string' && favicon.length < 160000, 'Invalid site icon.');
     page.favicon = checkImage(favicon);
@@ -1007,6 +1019,13 @@ function readPosts(posts, page, budget) {
 export function publicContent(data) {
   const page = normalize(data);
   delete page.trash;
+  if (
+    page.portrait &&
+    [page, ...Object.values(page.translations ?? {})].every((view) =>
+      view.sections?.some((s) => s.id === 'about' && s.hidden),
+    )
+  )
+    page.portrait = { src: '', effect: 'none' };
   for (const view of [page, ...Object.values(page.translations ?? {})]) {
     delete view.library;
     for (const [owner, key] of componentSlots(view)) delete owner[key].libraryId;

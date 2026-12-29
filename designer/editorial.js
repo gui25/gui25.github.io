@@ -23,7 +23,7 @@ const versions = (entry) =>
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 export function changes(a, b, t) {
   const groups = [
-    [t('Profile', 'Perfil'), ['name', 'nameSuffix', 'role', 'bio', 'about', 'image']],
+    [t('Profile', 'Perfil'), ['name', 'nameSuffix', 'role', 'bio', 'about', 'image', 'portrait']],
     [t('Contact', 'Contato'), ['email', 'contactTitle', 'contactText']],
     [t('Experience', 'Experiência'), ['jobs']],
     [t('Skills', 'Habilidades'), ['skills', 'skillIcons']],

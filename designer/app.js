@@ -452,7 +452,7 @@ function currentPage(doc = data) {
   return doc.translations?.[edition] ?? doc;
 }
 function profileOnly(doc) {
-  const { translations, posts, favicon, trash, ...page } = currentPage(doc);
+  const { translations, posts, favicon, portrait, trash, ...page } = currentPage(doc);
   return page;
 }
 function customPosts() {
@@ -1633,6 +1633,7 @@ function paint(reset = false, showIndex = false) {
       rich,
       siteOrigin,
     );
+    native.applyPortrait(doc, view, data.portrait);
     frame.srcdoc = '<!doctype html>' + doc.documentElement.outerHTML;
     return;
   }
@@ -1718,6 +1719,7 @@ async function canvasDocument(model, lang, route = '', preview = true) {
     rich,
     siteOrigin,
   );
+  native.applyPortrait(doc, page, model.portrait);
   return doc;
 }
 function canFit(model) {
@@ -2824,6 +2826,7 @@ function startGuide() {
             trash: data.trash,
             posts: data.posts,
             favicon: data.favicon,
+            portrait: data.portrait,
           };
         inspected = null;
         postIndex = 0;
@@ -3219,6 +3222,201 @@ function componentPicker(project, sectionID, insertAfter) {
   act(choose, t('Cancel', 'Cancelar'), () => choose.close());
   choose.showModal();
 }
+function editPortrait() {
+  if (!native || document.querySelector('#portrait-picker')) return;
+  const page = currentPage(),
+    doc = frame.contentDocument;
+  const original =
+    templates.get(page.lang)?.querySelector('.dev-photo img')?.getAttribute('src') ||
+    doc?.querySelector('.dev-photo img')?.getAttribute('src') ||
+    doc?.querySelector('.biography')?.dataset.originalPhoto;
+  const current = data.portrait ?? { src: original ? 'original' : '', effect: 'inspect' };
+  let src = current.src,
+    effect = current.effect;
+  const modal = el('dialog', document.body);
+  modal.className = 'component-picker';
+  modal.id = 'portrait-picker';
+  const title = el('h2', modal, t('Profile photo', 'Foto de perfil'));
+  title.id = 'portrait-title';
+  modal.setAttribute('aria-labelledby', title.id);
+  el(
+    'style',
+    modal,
+    `
+ #portrait-picker{inset:0;margin:auto;max-height:calc(100dvh - 16px);width:min(465px,calc(100% - 22px));color:var(--ink);background:var(--surface);overflow:auto}
+ #portrait-picker .face-preview{display:grid;place-items:center;min-height:170px;padding:35px 0 16px;background:var(--soft);border-radius:14px}
+ #portrait-picker .face-preview .studio-face{width:clamp(112px,18vh,166px);padding:0;border:0;border-radius:23%;overflow:visible}
+ #portrait-picker .face-preview .studio-face[data-fx=orbit]{border-radius:50%}
+ #portrait-picker .face-preview .studio-face[data-fx=pixel]{border-radius:10%}
+ #portrait-picker .face-preview img{border-radius:inherit;object-fit:cover}
+ #portrait-picker .face-options{grid-template-columns:repeat(auto-fit,minmax(106px,1fr))}
+ #portrait-picker .face-options button{display:flex;align-items:center;justify-content:center;gap:5px;text-align:center;font-size:13px;padding:8px}
+ #portrait-picker button[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,transparent);color:var(--ink)}
+ #portrait-picker .face-options button[aria-pressed=true]:before{content:'✓'}
+ #portrait-picker .face-actions{display:grid;grid-template-columns:1fr 1fr;position:sticky;bottom:-16px;background:var(--surface);z-index:3;padding-block:6px}
+ #portrait-picker .face-actions button{flex:auto;text-align:center}
+ #portrait-picker .face-actions button.main{background:var(--accent);color:#171719} #portrait-picker button[hidden]{display:none}
+ `,
+  );
+  const preview = el('div', modal);
+  preview.className = 'face-preview';
+  const controls = el('div', modal);
+  const file = el('input', modal);
+  file.type = 'file';
+  file.hidden = true;
+  file.accept = 'image/png,image/jpeg,image/webp';
+  const pick = act(controls, '', () => file.click());
+  const remove = act(controls, t('Remove photo', 'Remover foto'), () => {
+    src = '';
+    refresh();
+  });
+  const restore = act(controls, t('Restore original', 'Restaurar original'), () => {
+    src = 'original';
+    refresh();
+  });
+  el(
+    'small',
+    modal,
+    t(
+      'Shared across all languages. JPEG, PNG or WebP up to 12 MiB.',
+      'Para todos os idiomas. JPEG, PNG ou WebP de até 12 MiB.',
+    ),
+  );
+  const choices = el('div', modal);
+  choices.className = 'face-options';
+  choices.setAttribute('role', 'group');
+  choices.setAttribute('aria-label', t('Photo effect', 'Efeito da foto'));
+  for (const [id, text] of [
+    ['inspect', t('Inspect', 'Inspetor')],
+    ['orbit', t('Orbit', 'Órbita')],
+    ['prism', t('Prism', 'Prisma')],
+    ['pixel', 'Pixel'],
+    ['none', t('No effect', 'Sem efeito')],
+  ]) {
+    const item = act(choices, text, () => {
+      effect = id;
+      refresh();
+    });
+    item.dataset.effect = id;
+  }
+  const note = el('small', modal);
+  note.setAttribute('role', 'status');
+  const actions = el('div', modal);
+  actions.className = 'face-actions';
+  act(actions, t('Cancel', 'Cancelar'), () => modal.close());
+  const save = act(
+    actions,
+    t('Apply', 'Aplicar'),
+    () => {
+      if (currentPage() !== page || conflict) {
+        note.textContent = t(
+          'Reopen after reviewing the draft.',
+          'Revise o rascunho e abra novamente.',
+        );
+        return;
+      }
+      const portrait = { src, effect };
+      if (!canFit({ ...data, portrait })) {
+        note.textContent = t(
+          'Not enough draft space. Choose a smaller photo.',
+          'Sem espaço no rascunho. Escolha uma foto menor.',
+        );
+        return;
+      }
+      if (src !== current.src || effect !== current.effect)
+        change(() => {
+          data.portrait = portrait;
+        });
+      modal.close();
+    },
+    'main',
+  );
+  function refresh() {
+    pick.textContent = src ? t('Change photo', 'Trocar foto') : t('Add photo', 'Adicionar foto');
+    remove.hidden = !src;
+    restore.hidden = !original || src === 'original';
+    for (const b of choices.children) {
+      b.setAttribute('aria-pressed', String(b.dataset.effect === effect));
+      b.disabled = !src;
+    }
+    preview.innerHTML = native.faceMarkup(
+      { src, effect },
+      page.name,
+      original,
+      t('Test effect', 'Testar efeito'),
+    );
+    const btn = preview.querySelector('button');
+    if (btn) {
+      native.bindFace(btn);
+      btn.setAttribute('aria-pressed', 'true');
+    }
+    if (!src) preview.textContent = t('No photo', 'Sem foto');
+    note.textContent =
+      src && effect !== 'none'
+        ? t('Tap the preview to replay the effect.', 'Toque na prévia para testar o efeito.')
+        : '';
+  }
+  file.onchange = async () => {
+    const selected = file.files[0];
+    if (!selected) return;
+    file.value = '';
+    save.disabled = pick.disabled = remove.disabled = restore.disabled = true;
+    try {
+      const image = await readImage(selected, 720);
+      if (!modal.open) return;
+      src = image;
+      refresh();
+    } catch {
+      note.textContent = t(
+        'Choose a valid JPEG, PNG or WebP.',
+        'Escolha uma imagem JPEG, PNG ou WebP válida.',
+      );
+    } finally {
+      save.disabled = pick.disabled = remove.disabled = restore.disabled = false;
+    }
+  };
+  modal.onclose = () => modal.remove();
+  refresh();
+  modal.showModal();
+  pick.focus();
+}
+function portraitTools(doc) {
+  const box = doc.querySelector('#about .biography');
+  if (!box) return;
+  const photo = box.querySelector('.studio-face,.dev-photo');
+  if (document.body.classList.contains('wide')) {
+    native.bindFace(photo);
+    return;
+  }
+  const bio = box.querySelector('.bio');
+  if (!bio) return;
+  const button = doc.createElement('button');
+  button.type = 'button';
+  button.className = 'studio-photo-edit';
+  button.textContent = photo
+    ? t('Edit photo', 'Editar foto')
+    : t('+ Add photo', '+ Adicionar foto');
+  button.style.cssText =
+    'display:inline-flex;align-items:center;justify-content:center;justify-self:start;min-height:44px;padding:8px 15px;color:var(--hot);font-size:15px;font-weight:600;border:1px dashed currentColor;border-radius:12px;margin-top:15px;position:relative;z-index:3';
+  bio.querySelector('h2')?.after(button);
+  button.onclick = editPortrait;
+  if (photo) {
+    photo.style.cursor = 'pointer';
+    photo.onclick = editPortrait;
+    if (photo.tagName !== 'BUTTON') {
+      photo.tabIndex = 0;
+      photo.setAttribute('role', 'button');
+      photo.onkeydown = (e) => {
+        if (e.key === ' ' || e.key === 'Enter') {
+          e.preventDefault();
+          editPortrait();
+        }
+      };
+    }
+    photo.setAttribute('aria-label', button.textContent);
+  }
+}
+
 function editSiteIcon() {
   const modal = el('dialog', document.body);
   modal.className = 'component-picker';
@@ -4076,6 +4274,7 @@ frame.onload = () => {
         '[data-edit]:hover,[data-edit]:focus{outline:1px dashed var(--hot);outline-offset:5px;border-radius:4px;cursor:text}[data-edit]:empty{min-height:1em}';
     }
   }
+  if (native) portraitTools(doc);
   if (native && document.body.classList.contains('wide')) return;
   if (touchMode() && doc.querySelector('.hero-copy')) enableVisualEditing(doc);
   if (tab === 3) return;
@@ -5683,6 +5882,13 @@ function identity() {
       page,
       'about',
     );
+    if (native)
+      act(
+        panel.querySelector('[data-part=about]'),
+        t('Profile photo and effects', 'Foto de perfil e efeitos'),
+        editPortrait,
+        'outline',
+      );
     ensureJobAddresses(page.jobs);
     const experience = panelGroup(
       t('Experience', 'Experiência'),
@@ -8305,6 +8511,7 @@ files.onclick = () => {
               rich,
               siteOrigin,
             );
+            native.applyPortrait(doc, view, model.portrait);
             doc.documentElement.dataset.theme =
               view.appearance?.initial ?? page.documentElement.dataset.theme;
             preview.srcdoc = '<!doctype html>' + doc.documentElement.outerHTML;

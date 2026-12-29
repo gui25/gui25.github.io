@@ -1361,3 +1361,146 @@ export function applyPage(
     }
   applyLabels(doc, page.uiText);
 }
+
+// The editor, server and hydrated page all use the same portrait markup.
+const faceCSS = `
+@media screen{
+.biography:has(.studio-face){display:grid;grid-template-columns:clamp(165px,17vw,240px) minmax(0,1.2fr) minmax(0,1fr);gap:clamp(35px,4vw,72px);align-items:start}
+@media(max-width:1100px){.biography:has(.studio-face){grid-template-columns:clamp(155px,24vw,215px) minmax(0,1fr);column-gap:7%;row-gap:38px}.biography:has(.studio-face) .credentials{grid-column:1/-1}}
+@media(max-width:680px){.biography:has(.studio-face){grid-template-columns:minmax(0,1fr);gap:0}.biography:has(.studio-face) .bio{display:contents}.biography:has(.studio-face) h2{grid-row:1}.biography .studio-face{width:min(62%,200px);margin:46px auto 14px}.biography:has(.studio-face) .credentials{margin-top:2rem}}
+}
+.studio-face{--glow:var(--accent,#ff7838);direction:ltr;display:block;position:relative;isolation:isolate;align-self:center;width:100%;aspect-ratio:1;border-radius:23%;border:0;padding:0;background:transparent;box-shadow:0 12px 32px #0002;container-type:inline-size}
+.studio-face img{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:inherit;object-fit:cover;object-position:center;pointer-events:none}
+.studio-face:focus-visible{outline:3px solid var(--glow);outline-offset:9px}
+.studio-face i,.studio-face span,.studio-face b{pointer-events:none;position:absolute;display:block;font:600 13px/1.2 ui-monospace,monospace;z-index:1}
+.studio-face i{inset:-4px;border:2px solid var(--glow);border-radius:inherit}
+.studio-face span{bottom:100%;left:5%;padding:6px 9px;color:white;white-space:nowrap;background:#18181c;border:1px solid var(--glow);border-radius:8px 8px 0 0;opacity:0}
+.studio-face b{right:-4%;bottom:4%;width:24%;aspect-ratio:1;display:grid;place-items:center;font-size:10cqi;border-radius:35%;box-shadow:0 5px 14px #0004;background:#191921;color:#ff955d;border:1px solid #ffffff35}
+.studio-face:is([data-over],[aria-pressed=true]){box-shadow:0 0 32px color-mix(in srgb,var(--glow) 42%,transparent)}
+.studio-face[data-fx=inspect]:is([data-over],[aria-pressed=true]) i{border-radius:0;border-width:1px;background:radial-gradient(circle at center,#fff 2px,var(--glow) 3px 4px,transparent 5px) -5px -5px / calc(100% + 10px) calc(100% + 10px);background-size:10px 10px;background-repeat:no-repeat}
+.studio-face[data-fx=inspect]:is([data-over],[aria-pressed=true]) i:after{content:'';position:absolute;inset:-4px;background:linear-gradient(var(--glow) 0 0) left top,linear-gradient(var(--glow) 0 0) right top,linear-gradient(var(--glow) 0 0) left bottom,linear-gradient(var(--glow) 0 0) right bottom;background-repeat:no-repeat;background-size:8px 8px}
+.studio-face[data-fx=inspect]:is([data-over],[aria-pressed=true]) span{opacity:1}
+.studio-face[data-fx=inspect]:is([data-over],[aria-pressed=true]) b{transform:translate(12%,-265%) rotate(-10deg)}
+.studio-face[data-fx=inspect]:is([data-over],[aria-pressed=true]):after{content:'';position:absolute;bottom:9%;right:9%;width:13%;height:14%;background:var(--glow);clip-path:polygon(0 0,100% 56%,52% 62%,31% 100%);filter:drop-shadow(0 0 4px #fff)}
+.studio-face[data-fx=orbit]{border-radius:50%;--glow:#9b81ff}
+.studio-face[data-fx=orbit] i{inset:-6%;border:1px solid #a591ffaa}
+.studio-face[data-fx=orbit] i:after,.studio-face[data-fx=orbit] i:before{content:'';position:absolute;top:46%;left:-4%;width:8%;aspect-ratio:1;background:radial-gradient(circle at 32% 28%,white,#c297ff 30%,#7152da 75%);border-radius:50%;box-shadow:0 0 12px #9062ff}
+.studio-face[data-fx=orbit] i:after{left:97%;top:47%;width:6%;background:#55dfff}
+.studio-face[data-fx=orbit] b{border-radius:50%;color:#c7aeff}
+.studio-face[data-fx=prism] i{border:0;z-index:-1;inset:-3%;overflow:hidden}
+.studio-face[data-fx=prism] i:before{content:'';position:absolute;inset:-30%;background:conic-gradient(#fc458e,#9b51ff,#53dfff,#73ffd3,#ffe266,#fc458e)}
+.studio-face[data-fx=prism] b{color:#55f8dc}
+.studio-face[data-fx=pixel]{border-radius:9%;--glow:#23da9b}
+.studio-face[data-fx=pixel] i{border-style:dashed}
+.studio-face[data-fx=pixel] b{color:#63ffaf;border-radius:5px}
+.studio-face[data-fx=pixel]:is([data-over],[aria-pressed=true]) i:before{content:'';position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(#00362922 0 1px,transparent 1px 5px),linear-gradient(transparent 40%,#50ffca66 50%,transparent 60%) 0 50%/100% 200%}
+@media(prefers-reduced-motion:no-preference){
+.studio-face:not([data-fx=none]){transform:perspective(800px) rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg));transition:transform .18s,box-shadow .3s}
+.studio-face b,.studio-face span,.studio-face i{transition:transform .45s cubic-bezier(.2,.85,.25,1.18),opacity .25s,border-radius .32s}
+.studio-face[data-fx=orbit]:is([data-over],[aria-pressed=true]) i,.studio-face[data-fx=prism]:is([data-over],[aria-pressed=true]) i:before{animation:face-orbit 2.3s ease-in-out 2}
+.studio-face[data-fx=pixel]:is([data-over],[aria-pressed=true]) i:before{animation:face-scan 1.3s steps(24) 3}
+.studio-face[data-fx=prism]:is([data-over],[aria-pressed=true]) b{transform:rotate(15deg) scale(1.15)}
+}
+@keyframes face-orbit{to{transform:rotate(360deg)}}
+@keyframes face-scan{from{background-position:0 0,0 100%}to{background-position:0 0,0 0}}
+@media print{.studio-face{display:none}}
+`;
+export function faceMarkup(config, name, original, label) {
+  const src = config.src === 'original' ? original : config.src;
+  if (
+    !src ||
+    (config.src !== 'original' &&
+      !/^data:image\/(?:png|jpeg|webp);base64,[a-zA-Z0-9+/]+=*$/.test(src))
+  )
+    return '';
+  const effect = ['inspect', 'orbit', 'prism', 'pixel'].includes(config.effect)
+    ? config.effect
+    : 'none';
+  const escape = (s) =>
+    String(s)
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;');
+  const interactive = effect !== 'none';
+  const tag = interactive ? 'button' : 'div';
+  const symbol = { inspect: '&lt;/&gt;', orbit: '✦', prism: '✧', pixel: '&gt;_' }[effect];
+  return `<style data-face-css>${faceCSS}</style><${tag} class="studio-face" data-fx="${effect}" ${interactive ? 'type="button" aria-pressed="false" aria-label="' + escape(label || name || 'Profile') + '"' : ''}><img width="480" height="480" loading="lazy" decoding="async" alt="${escape(name)}" src="${escape(src)}">${interactive ? `<i aria-hidden="true"></i><span aria-hidden="true">&lt;${escape(name.trim().split(/\s+/)[0].slice(0, 12) || 'Profile')} /&gt;</span><b aria-hidden="true">${symbol}</b>` : ''}</${tag}>`;
+}
+export function bindFace(node) {
+  if (!node?.matches('button.studio-face')) return;
+  const clear = () => {
+    delete node.dataset.over;
+    node.style.removeProperty('--pitch');
+    node.style.removeProperty('--yaw');
+  };
+  node.onpointermove = (e) => {
+    if (e.pointerType !== 'mouse' || node.getAttribute('aria-pressed') === 'true') return;
+    node.dataset.over = '';
+    if (node.ownerDocument.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches)
+      return;
+    const r = node.getBoundingClientRect();
+    node.style.setProperty('--pitch', ((e.clientY - r.top) / r.height - 0.5) * -13 + 'deg');
+    node.style.setProperty('--yaw', ((e.clientX - r.left) / r.width - 0.5) * 13 + 'deg');
+  };
+  node.onpointerleave = clear;
+  node.onpointercancel = clear;
+  node.onclick = () => {
+    clear();
+    node.setAttribute('aria-pressed', String(node.getAttribute('aria-pressed') !== 'true'));
+  };
+  node.onkeydown = (e) => {
+    if (e.key === 'Escape') {
+      clear();
+      node.setAttribute('aria-pressed', 'false');
+    }
+  };
+}
+export function applyPortrait(doc, page, config) {
+  const box = doc.querySelector('#about .biography');
+  if (!box || !config) return;
+  const old = box.querySelector('.dev-photo');
+  const original = old?.querySelector('img')?.getAttribute('src') || box.dataset.originalPhoto;
+  if (original) box.dataset.originalPhoto = original;
+  box.querySelectorAll('.dev-photo,.studio-face,[data-face-css]').forEach((n) => n.remove());
+  if (page.sections?.some((x) => x.id === 'about' && x.hidden)) return;
+  box.insertAdjacentHTML(
+    'afterbegin',
+    faceMarkup(config, page.name, original, faceLabel(page.lang, page.name)),
+  );
+}
+export function faceLabel(lang, name) {
+  const labels = {
+    en: 'Portrait effect',
+    'pt-BR': 'Efeito da foto',
+    es: 'Efecto de la foto',
+    fr: 'Effet du portrait',
+    de: 'Porträteffekt',
+    it: 'Effetto ritratto',
+    nl: 'Portreteffect',
+    pl: 'Efekt portretu',
+    sv: 'Porträtteffekt',
+    nb: 'Portretteffekt',
+    da: 'Portræteffekt',
+    fi: 'Kuvatehoste',
+    cs: 'Efekt portrétu',
+    ro: 'Efect portret',
+    uk: 'Ефект портрета',
+    ru: 'Эффект портрета',
+    tr: 'Portre efekti',
+    ar: 'تأثير الصورة',
+    fa: 'جلوه عکس',
+    he: 'אפקט תמונה',
+    hi: 'फ़ोटो प्रभाव',
+    bn: 'ছবির ইফেক্ট',
+    ja: '写真の効果',
+    ko: '사진 효과',
+    'zh-CN': '照片效果',
+    'zh-TW': '相片效果',
+    id: 'Efek foto',
+    ms: 'Kesan gambar',
+    th: 'เอฟเฟกต์รูปภาพ',
+    vi: 'Hiệu ứng ảnh',
+  };
+  return (labels[lang] || labels.en) + ' · ' + name;
+}
