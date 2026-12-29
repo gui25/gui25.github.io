@@ -43,13 +43,13 @@
 <meta property="og:description" content="Lideré el equipo de frontend en la integración de inversiones en dólares. Trabajé con colegas de Estados Unidos para definir cómo presentar datos financieros relacionados en distintas pantallas.">
 <meta property="og:url" content="https://gui25.github.io/es/portfolio/bmg-money/">
 <meta property="og:locale" content="es_ES">
-<meta property="og:image" content="https://gui25.github.io/cases/bmg-money.webp">
+<meta property="og:image" content="https://gui25.github.io/cases/bmg-steps.webp">
 <meta property="og:image:type" content="image/webp">
 <meta property="og:image:alt" content="BMG Money · Integración de inversiones en dólares">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="BMG Money · Integración de inversiones en dólares · Guilherme Bernardo Silva">
 <meta name="twitter:description" content="Lideré el equipo de frontend en la integración de inversiones en dólares. Trabajé con colegas de Estados Unidos para definir cómo presentar datos financieros relacionados en distintas pantallas.">
-<meta name="twitter:image" content="https://gui25.github.io/cases/bmg-money.webp">
+<meta name="twitter:image" content="https://gui25.github.io/cases/bmg-steps.webp">
 <meta name="twitter:image:alt" content="BMG Money · Integración de inversiones en dólares">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:locale:alternate" content="pt_BR">
@@ -80,7 +80,7 @@
 <meta property="og:locale:alternate" content="ms_MY">
 <meta property="og:locale:alternate" content="th_TH">
 <meta property="og:locale:alternate" content="vi_VN">
- <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","@id":"https://gui25.github.io/es/portfolio/bmg-money/#content","headline":"BMG Money · Integración de inversiones en dólares","description":"Lideré el equipo de frontend en la integración de inversiones en dólares. Trabajé con colegas de Estados Unidos para definir cómo presentar datos financieros relacionados en distintas pantallas.","url":"https://gui25.github.io/es/portfolio/bmg-money/","inLanguage":"es","image":"https://gui25.github.io/cases/bmg-money.webp","keywords":["React.js","Redux","styled-components"],"mainEntityOfPage":{"@type":"WebPage","@id":"https://gui25.github.io/es/portfolio/bmg-money/","name":"BMG Money · Integración de inversiones en dólares · Guilherme Bernardo Silva","inLanguage":"es","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://gui25.github.io/es/"},{"@type":"ListItem","position":2,"name":"Portafolio","item":"https://gui25.github.io/es/portfolio/"},{"@type":"ListItem","position":3,"name":"BMG Money · Integración de inversiones en dólares","item":"https://gui25.github.io/es/portfolio/bmg-money/"}]}},"author":{"@type":"Person","@id":"https://gui25.github.io/#person","name":"Guilherme Bernardo Silva","url":"https://gui25.github.io/es/"}}</script>
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","@id":"https://gui25.github.io/es/portfolio/bmg-money/#content","headline":"BMG Money · Integración de inversiones en dólares","description":"Lideré el equipo de frontend en la integración de inversiones en dólares. Trabajé con colegas de Estados Unidos para definir cómo presentar datos financieros relacionados en distintas pantallas.","url":"https://gui25.github.io/es/portfolio/bmg-money/","inLanguage":"es","image":"https://gui25.github.io/cases/bmg-steps.webp","keywords":["React.js","Redux","styled-components"],"mainEntityOfPage":{"@type":"WebPage","@id":"https://gui25.github.io/es/portfolio/bmg-money/","name":"BMG Money · Integración de inversiones en dólares · Guilherme Bernardo Silva","inLanguage":"es","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://gui25.github.io/es/"},{"@type":"ListItem","position":2,"name":"Portafolio","item":"https://gui25.github.io/es/portfolio/"},{"@type":"ListItem","position":3,"name":"BMG Money · Integración de inversiones en dólares","item":"https://gui25.github.io/es/portfolio/bmg-money/"}]}},"author":{"@type":"Person","@id":"https://gui25.github.io/#person","name":"Guilherme Bernardo Silva","url":"https://gui25.github.io/es/"}}</script>
      <meta name="theme-color" content="#090909">
      <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
      <link rel="icon" href="/mark.svg" sizes="any" type="image/svg+xml">
@@ -122,7 +122,8 @@
  
  </div>
  
- <div class="prose measure" lang="es" dir="ltr" data-copy-label="Copiar código" data-copied-label="Código copiado"><h2>Contexto</h2>
+ <div class="prose measure" lang="es" dir="ltr" data-copy-label="Copiar código" data-copied-label="Código copiado"><p><img src="/cases/bmg-steps.webp" alt="Personas que se ayudan a subir escalones" loading="lazy" decoding="async"/></p>
+<h2>Contexto</h2>
 <p>Varias pantallas dependían de los mismos datos de inversión. Un cambio en una etapa podía afectar a las demás. Mantener copias locales habría obligado a sincronizarlas en cada vista.</p>
 <h2>Mi contribución</h2>
 <p>Coordiné el frontend con los colegas de Estados Unidos en torno a una pregunta concreta. Cuando un dato aparece en dos lugares, ¿qué información debe utilizar cada vista?</p>
@@ -130,8 +131,9 @@
 <p>Usamos <strong>React.js</strong> para componer las vistas y <strong>Redux</strong> para gestionar los datos compartidos. Definir reglas explícitas de actualización suponía trabajo adicional, pero tenía sentido para datos utilizados por varias pantallas. Un control aislado podía mantener su estado local.</p>
 <h3>Temas visuales</h3>
 <p>Los temas heredaban valores del <strong>sistema de diseño de BMG</strong>. Podíamos adaptar la identidad visual a cada cliente sin duplicar las pantallas. Con <strong>styled-components</strong>, la aplicación cambiaba el tema proporcionado a <strong>ThemeProvider</strong>. Los componentes leían el tema activo con <strong>useTheme</strong>, sin mezclar las decisiones visuales con los datos de inversión.</p>
-<p><img src="/cases/bmg-money.webp" alt="BMG Money · Ilustración pública de BMG Money. La interfaz de inversión es privada." loading="lazy" decoding="async"/></p>
-<p>Ilustración pública de BMG Money. La interfaz de inversión es privada.</p>
+<h2>Ilustraciones públicas</h2>
+<p><img src="/cases/bmg-account.webp" alt="Perfil de cliente en una página web" loading="lazy" decoding="async"/> <img src="/cases/bmg-security.webp" alt="Teléfono con candado digital" loading="lazy" decoding="async"/> <img src="/cases/bmg-money.webp" alt="Equipo armando un rompecabezas" loading="lazy" decoding="async"/></p>
+<p>Ilustraciones del sitio público de BMG Money. Creé la simulación con datos ficticios para explicar la arquitectura. La interfaz original es privada.</p>
 <p><a href="https://www.bmgmoney.com/">Referencia · BMG Money</a></p></div>
  
  <div class="read-more measure">

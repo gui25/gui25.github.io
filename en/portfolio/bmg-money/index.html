@@ -43,13 +43,13 @@
 <meta property="og:description" content="I led the frontend team integrating US dollar investments into a web application. I worked directly with colleagues in the United States to agree on how related financial data should appear across screens.">
 <meta property="og:url" content="https://gui25.github.io/en/portfolio/bmg-money/">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://gui25.github.io/cases/bmg-money.webp">
+<meta property="og:image" content="https://gui25.github.io/cases/bmg-steps.webp">
 <meta property="og:image:type" content="image/webp">
 <meta property="og:image:alt" content="BMG Money · Bringing US dollar investments into one web experience">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="BMG Money · Bringing US dollar investments into one web experience · Guilherme Bernardo Silva">
 <meta name="twitter:description" content="I led the frontend team integrating US dollar investments into a web application. I worked directly with colleagues in the United States to agree on how related financial data should appear across screens.">
-<meta name="twitter:image" content="https://gui25.github.io/cases/bmg-money.webp">
+<meta name="twitter:image" content="https://gui25.github.io/cases/bmg-steps.webp">
 <meta name="twitter:image:alt" content="BMG Money · Bringing US dollar investments into one web experience">
 <meta property="og:locale:alternate" content="pt_BR">
 <meta property="og:locale:alternate" content="es_ES">
@@ -80,7 +80,7 @@
 <meta property="og:locale:alternate" content="ms_MY">
 <meta property="og:locale:alternate" content="th_TH">
 <meta property="og:locale:alternate" content="vi_VN">
- <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","@id":"https://gui25.github.io/en/portfolio/bmg-money/#content","headline":"BMG Money · Bringing US dollar investments into one web experience","description":"I led the frontend team integrating US dollar investments into a web application. I worked directly with colleagues in the United States to agree on how related financial data should appear across screens.","url":"https://gui25.github.io/en/portfolio/bmg-money/","inLanguage":"en","image":"https://gui25.github.io/cases/bmg-money.webp","keywords":["React.js","Redux","styled-components"],"mainEntityOfPage":{"@type":"WebPage","@id":"https://gui25.github.io/en/portfolio/bmg-money/","name":"BMG Money · Bringing US dollar investments into one web experience · Guilherme Bernardo Silva","inLanguage":"en","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gui25.github.io/en/"},{"@type":"ListItem","position":2,"name":"Portfolio","item":"https://gui25.github.io/en/portfolio/"},{"@type":"ListItem","position":3,"name":"BMG Money · Bringing US dollar investments into one web experience","item":"https://gui25.github.io/en/portfolio/bmg-money/"}]}},"author":{"@type":"Person","@id":"https://gui25.github.io/#person","name":"Guilherme Bernardo Silva","url":"https://gui25.github.io/en/"}}</script>
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","@id":"https://gui25.github.io/en/portfolio/bmg-money/#content","headline":"BMG Money · Bringing US dollar investments into one web experience","description":"I led the frontend team integrating US dollar investments into a web application. I worked directly with colleagues in the United States to agree on how related financial data should appear across screens.","url":"https://gui25.github.io/en/portfolio/bmg-money/","inLanguage":"en","image":"https://gui25.github.io/cases/bmg-steps.webp","keywords":["React.js","Redux","styled-components"],"mainEntityOfPage":{"@type":"WebPage","@id":"https://gui25.github.io/en/portfolio/bmg-money/","name":"BMG Money · Bringing US dollar investments into one web experience · Guilherme Bernardo Silva","inLanguage":"en","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gui25.github.io/en/"},{"@type":"ListItem","position":2,"name":"Portfolio","item":"https://gui25.github.io/en/portfolio/"},{"@type":"ListItem","position":3,"name":"BMG Money · Bringing US dollar investments into one web experience","item":"https://gui25.github.io/en/portfolio/bmg-money/"}]}},"author":{"@type":"Person","@id":"https://gui25.github.io/#person","name":"Guilherme Bernardo Silva","url":"https://gui25.github.io/en/"}}</script>
      <meta name="theme-color" content="#090909">
      <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
      <link rel="icon" href="/mark.svg" sizes="any" type="image/svg+xml">
@@ -122,7 +122,8 @@
  
  </div>
  
- <div class="prose measure" lang="en" dir="ltr" data-copy-label="Copy code" data-copied-label="Code copied"><h2>Context</h2>
+ <div class="prose measure" lang="en" dir="ltr" data-copy-label="Copy code" data-copied-label="Code copied"><p><img src="/cases/bmg-steps.webp" alt="People helping each other climb steps" loading="lazy" decoding="async"/></p>
+<h2>Context</h2>
 <p>Several screens drew on the same investment data. A change in one part of the flow could affect what a user saw elsewhere. Keeping a separate copy in each component would have made every view responsible for reconciling those changes.</p>
 <h2>My contribution</h2>
 <p>I coordinated the frontend work around a concrete question we shared with our US colleagues. When the same information appears in two places, which data should each view use?</p>
@@ -130,8 +131,9 @@
 <p>We used <strong>React.js</strong> to compose the views and <strong>Redux</strong> to manage information shared across them. Redux added explicit update logic, a cost worth taking for data with several consumers. A control used by only one component would not have justified that overhead.</p>
 <h3>One component library, different client themes</h3>
 <p>Our themes inherited values from the <strong>BMG Design System</strong>. Each client could have its own visual identity while sharing the same investment components. With <strong>styled-components</strong>, we passed the active client theme through <strong>ThemeProvider</strong> and read it with <strong>useTheme</strong>. A visual change belonged in the theme, so it did not require a client-specific copy of each screen or a change to the financial state in Redux.</p>
-<p><img src="/cases/bmg-money.webp" alt="BMG Money · Public illustration from BMG Money. The investment interface remains private." loading="lazy" decoding="async"/></p>
-<p>Public illustration from BMG Money. The investment interface remains private.</p>
+<h2>Public illustrations</h2>
+<p><img src="/cases/bmg-account.webp" alt="Customer profile on a web page" loading="lazy" decoding="async"/> <img src="/cases/bmg-security.webp" alt="Phone with a digital lock" loading="lazy" decoding="async"/> <img src="/cases/bmg-money.webp" alt="Team assembling puzzle pieces" loading="lazy" decoding="async"/></p>
+<p>Illustrations from the public BMG Money website. I built this simulation with fictional data to explain the architecture. The original interface is private.</p>
 <p><a href="https://www.bmgmoney.com/">Reference · BMG Money</a></p></div>
  
  <div class="read-more measure">
