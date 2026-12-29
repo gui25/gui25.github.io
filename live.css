@@ -1638,8 +1638,8 @@ main:has(.studio-insert) {
 }
 @media screen {
   #about .biography:has(> :is(.dev-photo, .studio-face)) {
-    grid-template-columns: clamp(88px, 26vw, 112px) minmax(0, 1fr);
-    gap: 0 clamp(20px, 5vw, 28px);
+    grid-template-columns: clamp(76px, 21vw, 96px) minmax(0, 1fr);
+    gap: 0 clamp(18px, 4vw, 24px);
     align-items: center;
   }
   #about .biography > :is(.dev-photo, .studio-face) {
@@ -1652,7 +1652,9 @@ main:has(.studio-insert) {
     display: contents;
     & h2 {
       grid-area: 1 / 2 / 3 / 3;
-      font-size: clamp(1.7rem, 3vw, 2.75rem);
+      font-size: clamp(2.15rem, 1.85rem + 1.6vw, 3.5rem);
+      line-height: 1.12;
+      text-wrap: balance;
       overflow-wrap: anywhere;
     }
     & h2 .icon {
@@ -1679,7 +1681,7 @@ main:has(.studio-insert) {
 }
 @media screen and (min-width: 1101px) {
   #about .biography:has(> :is(.dev-photo, .studio-face)) {
-    grid-template-columns: clamp(112px, 9vw, 136px) minmax(0, 1fr) 4% minmax(0, 39%);
+    grid-template-columns: clamp(96px, 7.5vw, 112px) minmax(0, 1fr) 4% minmax(0, 39%);
     grid-template-rows: auto auto auto 1fr;
     & .credentials {
       grid-area: 1 / 4 / -1 / 5;
