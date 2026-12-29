@@ -127,6 +127,17 @@ function externalURL(value) {
   const url = new URL(value);
   if (url.protocol === 'https:' && !url.username && !url.password) return url;
 }
+// An absent preference follows the collection. Explicit zeroes mean no highlights.
+// Preserve references so editing a reordered card updates the original project.
+export function homeProjects(projects, preview = false) {
+  const visible = preview ? projects : projects.filter((p) => p.title?.trim());
+  if (!projects.some((p) => p.homeRank !== undefined)) return visible.slice(0, 3);
+  return visible
+    .filter((p) => p.homeRank > 0 && p.homeRank <= 3)
+    .sort((a, b) => a.homeRank - b.homeRank)
+    .slice(0, 3);
+}
+
 export function projectLink(project, lang) {
   if (project.page) return '/' + lang + '/portfolio/' + project.page + '/';
   if (project.id && project.title?.trim())
@@ -176,6 +187,12 @@ function listingHeader(doc, settings, preview) {
 }
 
 export function audioDefaults(section) {
+  if (section.classList.contains('systems'))
+    return {
+      caption: section.querySelector('.eyebrow').textContent,
+      title: section.querySelector('h2').textContent,
+      summary: section.querySelector('.systems-summary').textContent,
+    };
   const tracks = JSON.parse(section.querySelector('.track-name').dataset.tracks);
   return {
     caption: section.querySelector('.eyebrow').textContent,
@@ -205,6 +222,10 @@ export function applyAudio(section, options) {
   };
   set('.eyebrow', options.caption);
   set('h2', options.title);
+  if (section.classList.contains('systems')) {
+    set('.systems-summary', options.summary);
+    return;
+  }
   if (options.title) {
     section.setAttribute('aria-label', options.title);
     q('.demo').setAttribute('aria-label', options.title);
@@ -1069,10 +1090,15 @@ export function applyPage(
     target.replaceWith(panel);
   };
   const feature = q('.hero-project');
-  const displayedProjects = preview
-    ? page.projects
-    : page.projects.filter((item) => item.title.trim());
-  const first = displayedProjects[0];
+  const highlights = homeProjects(page.projects, preview);
+  const displayedProjects =
+    path === root
+      ? highlights
+      : preview
+        ? page.projects
+        : page.projects.filter((item) => item.title.trim());
+  const first = highlights[0];
+  if (feature && preview) feature.dataset.project = String(page.projects.indexOf(first));
   const keepCase =
     feature?.hasAttribute('data-case-feature') &&
     first?.page === 'neon' &&
@@ -1100,40 +1126,38 @@ export function applyPage(
   }
   if (cards.length) {
     list.replaceChildren(
-      ...(path === root && !preview ? displayedProjects.slice(0, 3) : displayedProjects).map(
-        (p, i) => {
-          const target = projectLink(p, lang);
-          const old = cardFor(p);
-          const node = (old || cards[0]).cloneNode(true);
-          if (!old) {
-            node.querySelector('.byline')?.remove();
-            node.querySelector('.story-tags')?.remove();
-            node.dataset.tags = '[]';
-            cover(node, null, p);
-          } else art(node.querySelector('.art'), p);
-          if (target) node.href = target;
-          else node.removeAttribute('href');
-          write(node.querySelector(':scope > :is(h2,h3)'), p.title);
-          write(node.querySelector(':scope > p'), p.description);
-          if (p.stack !== undefined) {
-            node.querySelector('.story-tags')?.remove();
-            const tags = stackTags(p);
-            node.dataset.tags = JSON.stringify(tags);
-            if (tags.length) {
-              const el = elementFactory(doc);
-              node.append(
-                el(
-                  'span',
-                  { class: 'story-tags' },
-                  tags.map((tag) => el('bdi', {}, [tag])),
-                ),
-              );
-            }
+      ...displayedProjects.map((p, i) => {
+        const target = projectLink(p, lang);
+        const old = cardFor(p);
+        const node = (old || cards[0]).cloneNode(true);
+        if (!old) {
+          node.querySelector('.byline')?.remove();
+          node.querySelector('.story-tags')?.remove();
+          node.dataset.tags = '[]';
+          cover(node, null, p);
+        } else art(node.querySelector('.art'), p);
+        if (target) node.href = target;
+        else node.removeAttribute('href');
+        write(node.querySelector(':scope > :is(h2,h3)'), p.title);
+        write(node.querySelector(':scope > p'), p.description);
+        if (p.stack !== undefined) {
+          node.querySelector('.story-tags')?.remove();
+          const tags = stackTags(p);
+          node.dataset.tags = JSON.stringify(tags);
+          if (tags.length) {
+            const el = elementFactory(doc);
+            node.append(
+              el(
+                'span',
+                { class: 'story-tags' },
+                tags.map((tag) => el('bdi', {}, [tag])),
+              ),
+            );
           }
-          if (preview) node.dataset.project = String(i);
-          return projectVisual(node, p, target, i);
-        },
-      ),
+        }
+        if (preview) node.dataset.project = String(page.projects.indexOf(p));
+        return projectVisual(node, p, target, i);
+      }),
     );
   }
   const entries = (posts || [])

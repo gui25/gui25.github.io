@@ -81,7 +81,7 @@ const journal = native
 const siteOrigin = source === 'self' || !source ? location.origin : source;
 const catalogs = new Map();
 const rich = native ? await import('./rich.js') : null;
-const { compose, audioFields } = native ? await import('./composer.js') : {};
+const { compose } = native ? await import('./composer.js') : {};
 if (native) {
   const link = document.createElement('link');
   link.rel = 'stylesheet';
@@ -2199,6 +2199,12 @@ async function openTrash() {
             alert(t('Already in Pages.', 'Este item já está em Páginas.'));
             return;
           }
+          if (
+            r.kind === 'portfolio' &&
+            r.item.homeRank &&
+            items.some((p) => p.homeRank === r.item.homeRank)
+          )
+            r.item.homeRank = 0;
           items.splice(r.index, 0, r.item);
           if (!legacy) forgetTrash(model, r.key);
           try {
@@ -2297,6 +2303,7 @@ function duplicatePage(key, item) {
       }
       if (source) copy.url = '';
       delete copy.page;
+      delete copy.homeRank;
       delete copy.blockPreviews;
     }
   }
@@ -2359,6 +2366,7 @@ function translatePage(key, item) {
           if (copy.cardBlock) delete copy.cardBlock.libraryId;
           if (copy.page)
             copy.url = new URL('/' + view.lang + '/portfolio/' + copy.page + '/', siteOrigin).href;
+          delete copy.homeRank;
           view.projects.unshift(copy);
         }
         normalize(next);
@@ -2435,6 +2443,7 @@ function pageActions(key, item, items) {
         () => {
           change(() => {
             if (job) preserveJobs(currentPage());
+            if (!job && !post) pinCurrentOrder(items);
             items.splice(target, 0, items.splice(pos, 1)[0]);
             if (post) {
               const p = currentPage();
@@ -2654,6 +2663,8 @@ function pageExplorer() {
     row(group, page.listings?.[key]?.title || sectionNames[key], base + key + '/', () =>
       visitCollection(key),
     );
+    if (key === 'portfolio' && items.length)
+      act(group, highlightsTitle(), editHighlights, 'map-add');
     for (const item of items) {
       const name = job ? [item.company, item.title].filter(Boolean).join(' · ') : item.title;
       const url = job
@@ -3329,6 +3340,116 @@ function canvasField(node, label, max, commit, multi = false) {
   };
 }
 const postKey = (item) => (item.page ? 'page/' : 'post/') + item.slug;
+// Keep the home selection independent from the full portfolio order.
+function setHighlights(projects, selected) {
+  for (const project of projects) project.homeRank = selected.indexOf(project) + 1;
+}
+function pinCurrentOrder(projects) {
+  if (!projects.some((p) => p.homeRank !== undefined))
+    setHighlights(projects, native.homeProjects(projects, true));
+}
+function highlightsTitle() {
+  return t('Homepage highlights', 'Destaques da página inicial');
+}
+function editHighlights() {
+  const page = currentPage(),
+    projects = page.projects;
+  let selected = [...native.homeProjects(projects, true)];
+  open(highlightsTitle());
+  const root = el('div', sheet);
+  root.className = 'home-highlights';
+  el(
+    'p',
+    root,
+    t(
+      'Choose up to three projects in this language. Drag to reorder. The first one also appears in the introduction.',
+      'Escolha até três projetos neste idioma. Arraste para ordenar. O primeiro também aparece na apresentação.',
+    ),
+  );
+  const status = el('strong', root);
+  status.setAttribute('role', 'status');
+  const list = el('div', root);
+  const other = el('div', root);
+  const footer = el('div', root);
+  footer.className = 'highlight-footer';
+  act(footer, t('Automatic', 'Automático'), () => save(true), 'outline');
+  act(footer, t('Apply', 'Aplicar'), () => save(false), 'main');
+  function save(auto) {
+    if (currentPage() !== page) return dialog.close();
+    dialog.close();
+    change(() => {
+      if (auto) for (const project of projects) delete project.homeRank;
+      else setHighlights(projects, selected);
+    });
+  }
+  function move(_, from, to) {
+    if (from === to || !selected[to]) return;
+    selected.splice(to, 0, selected.splice(from, 1)[0]);
+    render(to);
+  }
+  const title = (p) => p.title || t('Untitled project', 'Projeto sem título');
+  function render(focus) {
+    list.replaceChildren();
+    other.replaceChildren();
+    status.textContent = t('Featured', 'Em destaque') + ' · ' + selected.length + '/3';
+    selected.forEach((project, i) => {
+      const row = el('div', list);
+      row.dataset.cardIndex = i;
+      row.className = 'highlight-row';
+      const grip = el('span', row);
+      grip.innerHTML = lineIcon(sectionPaths.move);
+      grip.title = t('Drag to move', 'Arraste para mover');
+      dragSection(grip, page, i, () => Array.from(list.children), move);
+      const name = el('b', row, i + 1 + '. ' + title(project));
+      name.dir = 'auto';
+      name.tabIndex = -1;
+      const icon = (hint, path, action) =>
+        iconAction(row, hint + ' · ' + title(project), path, action);
+      icon(t('Move up', 'Subir'), 'M5 15l7-7 7 7', () => move(page, i, i - 1)).disabled = i === 0;
+      icon(t('Move down', 'Descer'), 'M5 9l7 7 7-7', () => move(page, i, i + 1)).disabled =
+        i === selected.length - 1;
+      icon(t('Unfeature', 'Retirar dos destaques'), 'M6 6l12 12M6 18L18 6', () => {
+        selected.splice(i, 1);
+        render(Math.min(i, selected.length - 1));
+      });
+    });
+    const available = projects.filter((p) => !selected.includes(p));
+    if (available.length) {
+      el(
+        'p',
+        other,
+        selected.length === 3
+          ? t('Remove one to choose another.', 'Retire um destaque para escolher outro.')
+          : t('More projects', 'Outros projetos'),
+      );
+      for (const project of available) {
+        const button = act(
+          other,
+          '+ ' + title(project),
+          () => {
+            if (selected.length >= 3) return;
+            selected.push(project);
+            render(selected.length - 1);
+          },
+          'highlight-add',
+        );
+        button.disabled = selected.length === 3;
+      }
+    }
+    if (!selected.length)
+      el(
+        'p',
+        list,
+        t(
+          'Only the link to all projects will appear.',
+          'Apenas o link para todos os projetos será exibido.',
+        ),
+      );
+    if (focus !== undefined)
+      (list.children[focus]?.querySelector('b') || other.querySelector('button'))?.focus();
+  }
+  render();
+}
 function decorateCollection(doc, page, section, listing) {
   const job = section === 'experience',
     post = section === 'blog';
@@ -3344,6 +3465,12 @@ function decorateCollection(doc, page, section, listing) {
       : t('New project', 'Novo projeto');
   const posts = post ? postsHere() : [];
   const source = job ? page.jobs : post ? posts : page.projects;
+  if (!listing && !job && !post && source.length) {
+    const toolbar = el('div', doc.body);
+    toolbar.className = 'collection-insert';
+    act(toolbar, highlightsTitle(), editHighlights);
+    container.before(toolbar);
+  }
   const ordered = [];
   if (listing) {
     const title = doc.getElementById('list-title');
@@ -3375,6 +3502,7 @@ function decorateCollection(doc, page, section, listing) {
     const bar = el('div', doc.body);
     bar.className = 'collection-insert';
     const add = act(bar, '+ ' + label, make);
+    if (!job && !post && source.length) act(bar, highlightsTitle(), editHighlights);
     add.disabled = job
       ? page.jobs.length >= 36
       : post
@@ -3497,7 +3625,14 @@ function decorateCollection(doc, page, section, listing) {
         page.listings.blog ??= {};
         page.listings.blog.order = [...all, ...rest];
       } else {
+        if (!job && !listing) {
+          const pinned = ordered.map((r) => r.item);
+          pinned.splice(to, 0, pinned.splice(from, 1)[0]);
+          setHighlights(source, pinned);
+          return;
+        }
         if (job) preserveJobs(page);
+        else pinCurrentOrder(source);
         const start = source.indexOf(ordered[from].item),
           end = source.indexOf(ordered[to].item);
         source.splice(end, 0, source.splice(start, 1)[0]);
@@ -3526,6 +3661,7 @@ function decorateCollection(doc, page, section, listing) {
     );
     if (!job && !post)
       option(t('Change component', 'Trocar componente'), () => componentPicker(item));
+    if (!job && !post) option(highlightsTitle(), editHighlights);
     const previous = ordered.findLastIndex(({ card }, i) => i < at && !card.hidden);
     const next = ordered.findIndex(({ card }, i) => i > at && !card.hidden);
     option(t('Move earlier', 'Mover para antes'), () => move(page, at, previous)).disabled =
@@ -4118,11 +4254,12 @@ function input(parent, model, key, edited) {
 function upload(parent, model, edited) {
   if (native) {
     const page = currentPage();
-    const project = model === page ? page.projects[0] : model;
+    const project = model === page ? native.homeProjects(page.projects, true)[0] : model;
     const slug = project && native.pageSlug(project, siteOrigin, page.lang);
     const current =
       model.image ||
       project?.image ||
+      (project?.cover && new URL(project.cover, siteOrigin).href) ||
       (slug &&
         templates
           .get(page.lang)
@@ -4398,12 +4535,27 @@ function editAudioValue(page, key, value, field) {
   if (section) native.applyAudio(section, page.webAudio);
   update(false, false);
 }
+function systemsFields(parent, t, values, onInput) {
+  const fields = el('div', parent);
+  fields.className = 'audio-fields';
+  for (const [key, label] of [
+    ['caption', t('Label', 'Rótulo')],
+    ['title', t('Title', 'Título')],
+    ['summary', t('Description', 'Descrição')],
+  ]) {
+    const input = el(key === 'summary' ? 'textarea' : 'input', el('label', fields, label));
+    input.maxLength = key === 'summary' ? 500 : audioLimits[key];
+    input.value = values[key] || '';
+    input.dataset.audioField = key;
+    input.oninput = () => onInput(key, input.value, input);
+  }
+}
 function audioPanel(page) {
   const doc = templates.get(page.lang);
   const sample = doc?.querySelector('main > .sample-demo');
   if (!sample) return;
   const group = panelGroup(
-    t('Web Audio demo', 'Demonstração Web Audio'),
+    'Design Systems',
     'web-audio',
     'M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M21 16a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
   );
@@ -4452,13 +4604,7 @@ function audioPanel(page) {
     if (select.value) setAudio(page, { after: select.value });
   };
   const values = { ...native.audioDefaults(sample), ...options };
-  audioFields(
-    group,
-    t,
-    values,
-    (key, value, field) => editAudioValue(page, key, value, field),
-    true,
-  );
+  systemsFields(group, t, values, (key, value, field) => editAudioValue(page, key, value, field));
   act(
     group,
     t('Remove demo', 'Remover demonstração'),
@@ -4470,15 +4616,6 @@ function bindAudio(doc) {
   const section = doc.querySelector('main > .sample-demo');
   const page = currentPage();
   doc.documentElement.dataset.root = siteOrigin + '/';
-  // The frame is script-restricted. Mount the same bundled player used in articles.
-  import('./guide.js')
-    .then(({ mountGuide }) => {
-      if (frame.contentDocument === doc && section.isConnected) mountGuide(doc.defaultView);
-    })
-    .catch(() => {
-      if (frame.contentDocument === doc)
-        status(t('Reload to try the player.', 'Recarregue para testar o player.'), true);
-    });
   if (document.body.classList.contains('wide')) return;
   const actions = el('div', section.firstElementChild);
   actions.className = 'demo-edit-tools';
@@ -4494,7 +4631,7 @@ function bindAudio(doc) {
   );
   const edit = act(
     actions,
-    t('Edit player', 'Editar player'),
+    t('Edit section', 'Editar seção'),
     () => {
       settings.hidden = !settings.hidden;
       edit.setAttribute('aria-expanded', String(!settings.hidden));
@@ -4506,43 +4643,26 @@ function bindAudio(doc) {
   settings.hidden = true;
   edit.setAttribute('aria-expanded', 'false');
   const values = { ...native.audioDefaults(section), ...page.webAudio };
-  audioFields(
-    settings,
-    t,
-    values,
-    (key, value, field) => editAudioValue(page, key, value, field),
-    true,
+  systemsFields(settings, t, values, (key, value, field) =>
+    editAudioValue(page, key, value, field),
   );
-  const upload = el('input', el('label', settings, t('Artwork', 'Capa do player')));
-  upload.type = 'file';
-  upload.accept = 'image/png,image/webp,image/jpeg';
-  upload.onchange = async () => {
-    if (!upload.files[0]) return;
-    try {
-      const cover = await readImage(upload.files[0], 640);
-      if (page === currentPage() && upload.isConnected)
-        editAudioValue(page, 'cover', cover, upload);
-    } catch (e) {
-      error(e);
-    }
-  };
-  act(settings, t('Restore artwork', 'Restaurar capa'), () => {
-    upload.value = '';
-    editAudioValue(page, 'cover', undefined, upload);
-  });
   act(actions, t('Replace component', 'Trocar componente'), () => componentPicker(null, 'demo'));
   act(actions, t('Remove', 'Remover'), () => setAudio(page, { hidden: true }), 'remove-audio');
   for (const [key, selector] of [
     ['caption', '.eyebrow'],
     ['title', 'h2'],
+    ['summary', '.systems-summary'],
   ]) {
     const node = section.querySelector(selector);
+    if (!node) continue;
     node.contentEditable = 'plaintext-only';
     node.setAttribute(
       'aria-label',
-      key === 'title'
-        ? t('Demo title', 'Título da demonstração')
-        : t('Demo label', 'Rótulo da demonstração'),
+      key === 'summary'
+        ? t('Description', 'Descrição')
+        : key === 'title'
+          ? t('Demo title', 'Título da demonstração')
+          : t('Demo label', 'Rótulo da demonstração'),
     );
     node.dataset.placeholder = node.getAttribute('aria-label');
     node.onkeydown = (e) => {
@@ -4552,7 +4672,9 @@ function bindAudio(doc) {
       }
     };
     node.oninput = () => {
-      const value = node.innerText.replace(/[\r\n]+/g, ' ').slice(0, audioLimits[key]);
+      const value = node.innerText
+        .replace(/[\r\n]+/g, ' ')
+        .slice(0, key === 'summary' ? 500 : audioLimits[key]);
       if (value !== node.textContent) node.textContent = value;
       const input = panel.querySelector('[data-audio-field="' + key + '"]');
       if (input) input.value = value;
@@ -4566,7 +4688,7 @@ function bindAudio(doc) {
 const sectionNames = {
   pages: t('Custom pages', 'Páginas personalizadas'),
   intro: t('Introduction', 'Apresentação'),
-  demo: t('Web Audio demo', 'Demonstração Web Audio'),
+  demo: 'Design Systems',
   tech: t('Skills', 'Habilidades'),
   experience: t('Experience', 'Experiência'),
   portfolio: t('Projects', 'Projetos'),
@@ -4640,13 +4762,14 @@ function dragSection(handle, page, index, rows, move = moveSection) {
   handle.onpointerdown = (event) => {
     if (!event.isPrimary || event.button !== 0) return;
     event.preventDefault();
-    const origin = event.clientY;
+    const origin = event.clientY,
+      originX = event.clientX;
     const nodes = rows();
     let candidate = null,
       tick,
       point;
     const view = handle.ownerDocument.defaultView;
-    const scroller = handle.closest('#panel') || handle.ownerDocument.scrollingElement;
+    const scroller = handle.closest('#panel, #dialog') || handle.ownerDocument.scrollingElement;
     function hit() {
       candidate?.removeAttribute('data-drop');
       const y = point.clientY,
@@ -4687,7 +4810,7 @@ function dragSection(handle, page, index, rows, move = moveSection) {
     }
     handle.setPointerCapture(event.pointerId);
     handle.onpointermove = (next) => {
-      if (Math.abs(next.clientY - origin) < 6 && !candidate) return;
+      if (Math.hypot(next.clientY - origin, next.clientX - originX) < 6 && !candidate) return;
       point = next;
       hit();
       if (!tick) tick = requestAnimationFrame(edge);
@@ -6593,6 +6716,7 @@ function projectLibrary() {
     collectionTitle(heading, tools[2], items.length);
     const add = act(heading, t('+ New project', '+ Novo projeto'), createProject, 'main');
     add.disabled = items.length >= 12;
+    if (items.length) act(panel, highlightsTitle(), editHighlights, 'outline');
     if (items.length) showLibrary(items, false);
     else el('p', panel, t('Create your first project.', 'Crie seu primeiro projeto.'));
     return;
@@ -6612,6 +6736,7 @@ function projectLibrary() {
       delta === -1 ? t('Move up', 'Subir') : t('Move down', 'Descer'),
       () =>
         change(() => {
+          pinCurrentOrder(items);
           items.splice(to, 0, items.splice(inspected, 1)[0]);
           inspected = to;
         }),
@@ -7624,7 +7749,7 @@ function findContent() {
     ['work', t('Experience', 'Experiência')],
     ['contact', t('Contact', 'Contato')],
     ['about', t('About me', 'Sobre mim')],
-    ['web-audio', 'Web Audio'],
+    ['web-audio', 'Design Systems'],
     ['cover', t('Featured image', 'Imagem de destaque')],
     ['color', t('Appearance · Colors and fonts', 'Aparência · Cores e fontes')],
   ])
@@ -7901,6 +8026,8 @@ function enableVisualEditing(doc) {
     '.studio-target{position:relative;cursor:pointer}.studio-pencil{position:absolute!important;inset-inline-end:6px;top:6px;z-index:5;display:grid!important;place-items:center;background:var(--panel)!important;color:var(--text)!important;border:1px solid var(--outline)!important;box-shadow:0 2px 10px #0003;width:40px;height:40px;border-radius:50%;padding:0!important;line-height:1}.studio-pencil svg{width:19px;height:19px}.studio-target:focus-visible{outline:2px solid #ff743d}.hero-copy>.studio-pencil{top:18px}.hero-copy .eyebrow{padding-inline-end:42px}.hero-project>.studio-pencil{inset-inline-end:16px;top:16px}.studio-pencil:before{content:"";position:absolute;inset:-4px}';
   function bind(selector, index, section, label) {
     doc.querySelectorAll(selector).forEach((node, i) => {
+      if (section === 'cover' && node.dataset.project !== undefined)
+        i = Number(node.dataset.project);
       node.classList.add('studio-target');
       const pen = doc.createElement('span');
       pen.className = 'studio-pencil';

@@ -214,7 +214,7 @@ export function validateAudio(value, home = false) {
   record(value, [
     ...Object.keys(audioLimits),
     'accent',
-    ...(home ? ['after', 'hidden', 'cover'] : []),
+    ...(home ? ['after', 'hidden', 'cover', 'summary'] : []),
   ]);
   const result = {};
   for (const [key, limit] of Object.entries(audioLimits)) {
@@ -227,6 +227,7 @@ export function validateAudio(value, home = false) {
     );
     result.accent = value.accent;
   }
+  if (home && value.summary !== undefined) result.summary = text(value.summary, 500, 'summary');
   if (home && value.cover !== undefined) result.cover = checkImage(value.cover);
   if (home && value.after !== undefined) {
     assert(audioPositions.includes(value.after), 'Invalid player position.');
@@ -777,6 +778,7 @@ function profile(data, budget) {
         'cover',
         'experienceId',
         'showInExperience',
+        'homeRank',
         'stack',
         'cardMotion',
         'cardBlock',
@@ -786,6 +788,11 @@ function profile(data, budget) {
         'slug',
         'seo',
       ]);
+      if (project.homeRank !== undefined)
+        assert(
+          Number.isInteger(project.homeRank) && project.homeRank >= 0 && project.homeRank <= 3,
+          'Invalid home project position.',
+        );
       if (project.cover !== undefined)
         assert(
           typeof project.cover === 'string' &&
@@ -823,6 +830,7 @@ function profile(data, budget) {
       }
       if (project.seo !== undefined) record(project.seo, ['title', 'description']);
       return {
+        ...(project.homeRank !== undefined ? { homeRank: project.homeRank } : {}),
         ...(project.cover ? { cover: project.cover } : {}),
         ...(project.experienceId
           ? {
