@@ -5,7 +5,7 @@
      <meta name="viewport" content="width=device-width,initial-scale=1">
      <title>我为什么开发 Profolio Kit · Guilherme Bernardo Silva</title>
  <link rel="canonical" href="https://gui25.github.io/zh-CN/blog/profolio-kit/">
- <meta name="description" content="即使不能透露客户的名字，也能讲清楚自己在项目中做了什么。">
+ <meta name="description" content="我开发了开源可视化编辑器 Studio，让各行各业的人都能在 Vercel 上发布个人作品集，无需写代码，也不用付费订阅编辑器。">
  <link rel="alternate" hreflang="ar" href="https://gui25.github.io/ar/blog/profolio-kit/" />
 <link rel="alternate" hreflang="bn" href="https://gui25.github.io/bn/blog/profolio-kit/" />
 <link rel="alternate" hreflang="cs" href="https://gui25.github.io/cs/blog/profolio-kit/" />
@@ -40,7 +40,7 @@
  <meta property="og:type" content="article">
 <meta property="og:site_name" content="Guilherme Bernardo Silva">
 <meta property="og:title" content="我为什么开发 Profolio Kit · Guilherme Bernardo Silva">
-<meta property="og:description" content="即使不能透露客户的名字，也能讲清楚自己在项目中做了什么。">
+<meta property="og:description" content="我开发了开源可视化编辑器 Studio，让各行各业的人都能在 Vercel 上发布个人作品集，无需写代码，也不用付费订阅编辑器。">
 <meta property="og:url" content="https://gui25.github.io/zh-CN/blog/profolio-kit/">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://gui25.github.io/share.png">
@@ -51,7 +51,7 @@
 <meta property="article:published_time" content="2026-12-28">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="我为什么开发 Profolio Kit · Guilherme Bernardo Silva">
-<meta name="twitter:description" content="即使不能透露客户的名字，也能讲清楚自己在项目中做了什么。">
+<meta name="twitter:description" content="我开发了开源可视化编辑器 Studio，让各行各业的人都能在 Vercel 上发布个人作品集，无需写代码，也不用付费订阅编辑器。">
 <meta name="twitter:image" content="https://gui25.github.io/share.png">
 <meta name="twitter:image:alt" content="我为什么开发 Profolio Kit">
 <meta property="og:locale:alternate" content="ar_EG">
@@ -83,7 +83,7 @@
 <meta property="og:locale:alternate" content="uk_UA">
 <meta property="og:locale:alternate" content="vi_VN">
 <meta property="og:locale:alternate" content="zh_TW">
- <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://gui25.github.io/zh-CN/blog/profolio-kit/#content","headline":"我为什么开发 Profolio Kit","description":"即使不能透露客户的名字，也能讲清楚自己在项目中做了什么。","url":"https://gui25.github.io/zh-CN/blog/profolio-kit/","inLanguage":"zh-CN","image":"https://gui25.github.io/share.png","datePublished":"2026-12-28","keywords":["Profolio Kit","Open Source"],"mainEntityOfPage":{"@type":"WebPage","@id":"https://gui25.github.io/zh-CN/blog/profolio-kit/","name":"我为什么开发 Profolio Kit · Guilherme Bernardo Silva","inLanguage":"zh-CN","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://gui25.github.io/zh-CN/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://gui25.github.io/zh-CN/blog/"},{"@type":"ListItem","position":3,"name":"我为什么开发 Profolio Kit","item":"https://gui25.github.io/zh-CN/blog/profolio-kit/"}]}},"author":{"@type":"Person","@id":"https://gui25.github.io/#person","name":"Guilherme Bernardo Silva","url":"https://gui25.github.io/zh-CN/"}}</script>
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://gui25.github.io/zh-CN/blog/profolio-kit/#content","headline":"我为什么开发 Profolio Kit","description":"我开发了开源可视化编辑器 Studio，让各行各业的人都能在 Vercel 上发布个人作品集，无需写代码，也不用付费订阅编辑器。","url":"https://gui25.github.io/zh-CN/blog/profolio-kit/","inLanguage":"zh-CN","image":"https://gui25.github.io/share.png","datePublished":"2026-12-28","keywords":["Profolio Kit","Open Source"],"mainEntityOfPage":{"@type":"WebPage","@id":"https://gui25.github.io/zh-CN/blog/profolio-kit/","name":"我为什么开发 Profolio Kit · Guilherme Bernardo Silva","inLanguage":"zh-CN","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://gui25.github.io/zh-CN/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://gui25.github.io/zh-CN/blog/"},{"@type":"ListItem","position":3,"name":"我为什么开发 Profolio Kit","item":"https://gui25.github.io/zh-CN/blog/profolio-kit/"}]}},"author":{"@type":"Person","@id":"https://gui25.github.io/#person","name":"Guilherme Bernardo Silva","url":"https://gui25.github.io/zh-CN/"}}</script>
      <meta name="theme-color" content="#090909">
      <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
      <link rel="icon" href="/mark.svg" sizes="any" type="image/svg+xml">
@@ -120,22 +120,34 @@
  <div class="measure">
  <div class="entry-top"><a class="section-link" href="/zh-CN/blog/"><svg class="icon book" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 4 6 3.5 2 4v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2Zm0 0v15"/></svg>博客</a><span class="byline"><time datetime="2026-12-28">2026年12月28日</time></span></div>
  <h1 id="entry-title" lang="zh-CN" dir="auto">我为什么开发 Profolio Kit</h1>
- <p class="deck" lang="zh-CN" dir="auto">即使不能透露客户的名字，也能讲清楚自己在项目中做了什么。</p>
+ <p class="deck" lang="zh-CN" dir="auto">我开发了开源可视化编辑器 Studio，让各行各业的人都能在 Vercel 上发布个人作品集，无需写代码，也不用付费订阅编辑器。</p>
  <div data-project-meta><div class="technames" dir="auto">Profolio Kit · Open Source</div></div>
  
  </div>
  <div class="art " dir="ltr" aria-hidden="true">
  <img width="1024" height="512" loading="eager" fetchpriority="high" alt="" src="/covers/profolio-kit.svg" decoding="async">
  </div>
- <div class="prose measure" lang="zh-CN" dir="ltr" data-copy-label="复制代码" data-copied-label="代码已复制"><p>每当读到“我参与了仪表盘的开发”，我总想追问一句，哪个决定是你做的？我开发了开源项目 Profolio Kit，希望每个人都有空间用自己的话回答这个问题。</p>
-<h2>从一个决定讲起</h2>
-<p>假设客服人员要逐个打开订单，才能判断应该先处理哪一个。我会画一张列表草图，把最晚交付日期放在每个订单旁边。我想知道，你为什么选择突出交付期限，而不是下单日期？</p>
-<p>我会用虚构的数据在 Studio 里做出这个示例，再请一位同事用手机读完这一页，说说发生了什么变化。如果对方能解释选择背后的原因，这篇文章就达到了目的。</p>
-<h2>直接在页面上写作</h2>
-<p>我做这个个人项目，是为了让大家更容易发布自己的作品。只有把图注放在图片旁边，我才能判断它是否合适。于是我让 Studio 支持直接在页面上编辑，输入 <code>/</code> 即可插入图片、代码和交互示例。我也用 Storybook 整理了可复用的组件。</p>
-<p>Profolio Kit 是我主动发起的个人项目。我设计了编辑流程，开发了界面，并公开了源代码，方便其他专业人士创建自己的作品集。</p>
-<p>模板支持 30 种语言，各语言有自己的标题和描述，不同译本之间也有 SEO 链接。把代码仓库复制到本地，就可以免费开始。</p>
-<p><a href="https://profolio-kit.vercel.app/zh-CN/">了解 Profolio Kit</a> · <a href="https://github.com/gui25/profolio-kit">GitHub</a></p></div>
+ <div class="prose measure" lang="zh-CN" dir="ltr" data-copy-label="复制代码" data-copied-label="代码已复制"><p>我开发 Profolio Kit，是希望每个人都能拥有一份精心设计的作品集。这个开源项目把一套可以直接定制的网站模板和可视化编辑器 Studio 放在一起。你可以直接在页面上写介绍、编排作品并发布。</p>
+<p>你正在浏览的作品集，就是我想让每个人都能做出来的网站。只要有一个免费的 Vercel 账号，再完成几项设置，你就能用上我在这里使用的编辑器、组件和发布工具。</p>
+<p>从一开始，我就特别关注科技行业以外的专业人士。建筑师知道哪几张平面图最能讲清一次改造，老师知道一系列课堂活动如何帮学生理解分数。为了分享这些经验，她们还得专门去学网站开发，或是每月多付一笔订阅费吗？</p>
+<h2>复制模板之后呢？</h2>
+<p>好的模板能给你一个设计精美的页面。在我看来，真正的考验是下一次修改页面时，你能不能独立完成。</p>
+<p>假设那位建筑师想把一套公寓的改造放在作品集开头。她拍了竣工照，但最巧妙的那处设计，得看看原始平面图才能明白。她调整了客厅和厨房之间的动线，腾出了放餐桌的空间。</p>
+<p>在 Studio 里，她可以把平面图放在照片前面，在图下解释这处改动，再用手机看看这样读起来是否顺畅。想在哪儿插图，就在哪儿输入 <code>/</code>。想让这个项目在首页最先出现，把它拖到精选项目的第一位就行。</p>
+<p>这正是我把编辑功能直接放在页面上的原因。作者自己决定读者先看到什么，试试不同的顺序，满意了再发布。</p>
+<h2>网站的维护成本也是设计时要考虑的问题</h2>
+<p>我原本可以只公开源代码，让大家自己找编辑器、配置服务器，再把两者接起来。这样一来，最难的工作就落在了我最想帮助的人身上。</p>
+<p>所以我把 Studio 做进了模板。托管版使用 Vercel Functions 和 Vercel Blob，网站和编辑器可以一起运行，用户无需单独搭建和维护后端。编辑器免费，源代码公开。</p>
+<p>我把草稿和已发布的内容分开存储。你可以花上一周时间打磨新案例，原来的页面照常对外展示。公开网站只能读取已经发布的内容。</p>
+<p>发布后，页面 HTML、链接分享预览和站点地图都会根据新版本更新。改一句话也不用重新构建整个网站。更新可能需要一点时间才能生效。</p>
+<h2>我对自己作品集的要求</h2>
+<p>我也用 Profolio Kit 展示自己的工作。这让我有机会检验自己的设计选择。同一个页面，能否让初次了解我工作的人看懂一项技术决策，又给同行留下足够的细节，方便我们深入讨论？</p>
+<p>在 <a href="/zh-CN/portfolio/bmg-money/">BMG Money 项目案例</a>里，我用模拟数据做了一个交互演示。切换客户，图表、按钮和指标就会换上另一套品牌视觉风格，投资组合的数值却保持原样。一次操作就能看出团队需要调整什么，又必须保留什么。</p>
+<p>我也把这份心思用在了产品的底层设计上。我把组件整理成设计系统，在 Studio 中集成了 Storybook，方便社区成员查看并扩展组件。网站支持 30 种语言，每个译本都有自己的标题、描述和网址。与海外团队交流时，我可以直接把对方熟悉的语言版本发过去。</p>
+<h2>发布你的作品集</h2>
+<p>打开 <a href="https://github.com/gui25/profolio-kit#deploy-to-vercel">Profolio Kit 部署指南</a>，选择 <strong>Deploy with Vercel</strong>。Vercel 会将模板复制到你选择的 Git 账号中。设置好 Studio 密码，再确认两个存储空间，一个私有，用来存放草稿，一个公开，供网站读取。</p>
+<p>部署完成后，访问自己网站的 <code>/designer/</code>。你可以直接在浏览器里更换照片、选择主题、编辑个人介绍并发布第一个项目。Vercel 的免费 <a href="https://vercel.com/docs/plans/hobby">Hobby 方案</a>适用于额度内的个人非商业用途。</p>
+<p><a href="https://profolio-kit.vercel.app/zh-CN/">查看示例作品集</a> · <a href="https://github.com/gui25/profolio-kit">在 GitHub 上查看源代码</a></p></div>
  
  <div class="read-more measure">
  <a class="section-link" href="/zh-CN/blog/"><svg class="icon book" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 4 6 3.5 2 4v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2Zm0 0v15"/></svg>博客</a>

@@ -5,7 +5,7 @@
      <meta name="viewport" content="width=device-width,initial-scale=1">
      <title>Чому я створив Profolio Kit · Guilherme Bernardo Silva</title>
  <link rel="canonical" href="https://gui25.github.io/uk/blog/profolio-kit/">
- <meta name="description" content="Як розповісти про проєкт, не називаючи клієнта.">
+ <meta name="description" content="Як я створив візуальний редактор із відкритим кодом, щоб люди різних професій могли безплатно публікувати власні портфоліо на Vercel без навичок програмування.">
  <link rel="alternate" hreflang="ar" href="https://gui25.github.io/ar/blog/profolio-kit/" />
 <link rel="alternate" hreflang="bn" href="https://gui25.github.io/bn/blog/profolio-kit/" />
 <link rel="alternate" hreflang="cs" href="https://gui25.github.io/cs/blog/profolio-kit/" />
@@ -40,7 +40,7 @@
  <meta property="og:type" content="article">
 <meta property="og:site_name" content="Guilherme Bernardo Silva">
 <meta property="og:title" content="Чому я створив Profolio Kit · Guilherme Bernardo Silva">
-<meta property="og:description" content="Як розповісти про проєкт, не називаючи клієнта.">
+<meta property="og:description" content="Як я створив візуальний редактор із відкритим кодом, щоб люди різних професій могли безплатно публікувати власні портфоліо на Vercel без навичок програмування.">
 <meta property="og:url" content="https://gui25.github.io/uk/blog/profolio-kit/">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:image" content="https://gui25.github.io/share.png">
@@ -51,7 +51,7 @@
 <meta property="article:published_time" content="2026-12-28">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Чому я створив Profolio Kit · Guilherme Bernardo Silva">
-<meta name="twitter:description" content="Як розповісти про проєкт, не називаючи клієнта.">
+<meta name="twitter:description" content="Як я створив візуальний редактор із відкритим кодом, щоб люди різних професій могли безплатно публікувати власні портфоліо на Vercel без навичок програмування.">
 <meta name="twitter:image" content="https://gui25.github.io/share.png">
 <meta name="twitter:image:alt" content="Чому я створив Profolio Kit">
 <meta property="og:locale:alternate" content="ar_EG">
@@ -83,7 +83,7 @@
 <meta property="og:locale:alternate" content="vi_VN">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:locale:alternate" content="zh_TW">
- <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://gui25.github.io/uk/blog/profolio-kit/#content","headline":"Чому я створив Profolio Kit","description":"Як розповісти про проєкт, не називаючи клієнта.","url":"https://gui25.github.io/uk/blog/profolio-kit/","inLanguage":"uk","image":"https://gui25.github.io/share.png","datePublished":"2026-12-28","keywords":["Profolio Kit","Open Source"],"mainEntityOfPage":{"@type":"WebPage","@id":"https://gui25.github.io/uk/blog/profolio-kit/","name":"Чому я створив Profolio Kit · Guilherme Bernardo Silva","inLanguage":"uk","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://gui25.github.io/uk/"},{"@type":"ListItem","position":2,"name":"Блог","item":"https://gui25.github.io/uk/blog/"},{"@type":"ListItem","position":3,"name":"Чому я створив Profolio Kit","item":"https://gui25.github.io/uk/blog/profolio-kit/"}]}},"author":{"@type":"Person","@id":"https://gui25.github.io/#person","name":"Guilherme Bernardo Silva","url":"https://gui25.github.io/uk/"}}</script>
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://gui25.github.io/uk/blog/profolio-kit/#content","headline":"Чому я створив Profolio Kit","description":"Як я створив візуальний редактор із відкритим кодом, щоб люди різних професій могли безплатно публікувати власні портфоліо на Vercel без навичок програмування.","url":"https://gui25.github.io/uk/blog/profolio-kit/","inLanguage":"uk","image":"https://gui25.github.io/share.png","datePublished":"2026-12-28","keywords":["Profolio Kit","Open Source"],"mainEntityOfPage":{"@type":"WebPage","@id":"https://gui25.github.io/uk/blog/profolio-kit/","name":"Чому я створив Profolio Kit · Guilherme Bernardo Silva","inLanguage":"uk","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://gui25.github.io/uk/"},{"@type":"ListItem","position":2,"name":"Блог","item":"https://gui25.github.io/uk/blog/"},{"@type":"ListItem","position":3,"name":"Чому я створив Profolio Kit","item":"https://gui25.github.io/uk/blog/profolio-kit/"}]}},"author":{"@type":"Person","@id":"https://gui25.github.io/#person","name":"Guilherme Bernardo Silva","url":"https://gui25.github.io/uk/"}}</script>
      <meta name="theme-color" content="#090909">
      <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
      <link rel="icon" href="/mark.svg" sizes="any" type="image/svg+xml">
@@ -120,22 +120,34 @@
  <div class="measure">
  <div class="entry-top"><a class="section-link" href="/uk/blog/"><svg class="icon book" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 4 6 3.5 2 4v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2Zm0 0v15"/></svg>Блог</a><span class="byline"><time datetime="2026-12-28">28 груд. 2026 р.</time></span></div>
  <h1 id="entry-title" lang="uk" dir="auto">Чому я створив Profolio Kit</h1>
- <p class="deck" lang="uk" dir="auto">Як розповісти про проєкт, не називаючи клієнта.</p>
+ <p class="deck" lang="uk" dir="auto">Як я створив візуальний редактор із відкритим кодом, щоб люди різних професій могли безплатно публікувати власні портфоліо на Vercel без навичок програмування.</p>
  <div data-project-meta><div class="technames" dir="auto">Profolio Kit · Open Source</div></div>
  
  </div>
  <div class="art " dir="ltr" aria-hidden="true">
  <img width="1024" height="512" loading="eager" fetchpriority="high" alt="" src="/covers/profolio-kit.svg" decoding="async">
  </div>
- <div class="prose measure" lang="uk" dir="ltr" data-copy-label="Копіювати код" data-copied-label="Код скопійовано"><p>Коли я читаю «брав участь у розробці панелі керування», у мене лишається одне запитання. Яке рішення ухвалили саме ви? Я створив Profolio Kit, проєкт із відкритим кодом, щоб кожен міг відповісти своїми словами.</p>
-<h2>Почніть з одного рішення</h2>
-<p>Уявіть, що команда підтримки мусить відкривати кожне замовлення, щоб визначити, яке з них найтерміновіше. Я показав би ескіз списку з кінцевим терміном доставки біля кожного замовлення. Чому ви виділили саме термін, а не дату надходження?</p>
-<p>У Studio я використав би вигадані дані. Потім попросив би колегу прочитати сторінку на телефоні й розповісти, що змінилося. Якщо колега може пояснити причину вашого вибору, текст виконав своє завдання.</p>
-<h2>Редагування на самій сторінці</h2>
-<p>Я розпочав цей особистий проєкт, щоб допомогти іншим публікувати свої роботи. Підпис можна оцінити лише поруч із зображенням. Тому в Studio ви редагуєте саму сторінку й додаєте зображення, код та інтерактивні приклади через <code>/</code>. Компоненти для повторного використання я зібрав у Storybook.</p>
-<p>Я створив Profolio Kit із власної ініціативи. Продумав процес редагування, розробив інтерфейс і відкрив вихідний код, щоб інші фахівці могли створити власні портфоліо.</p>
-<p>Шаблон підтримує 30 мов з окремими заголовками, описами й SEO-посиланнями між перекладами. Почати можна безкоштовно з локальної копії репозиторію.</p>
-<p><a href="https://profolio-kit.vercel.app/uk/">Переглянути Profolio Kit</a> · <a href="https://github.com/gui25/profolio-kit">GitHub</a></p></div>
+ <div class="prose measure" lang="uk" dir="ltr" data-copy-label="Копіювати код" data-copied-label="Код скопійовано"><p>Я створив Profolio Kit, щоб кожен міг мати якісне портфоліо. У цьому проєкті з відкритим кодом я поєднав готовий до налаштування сайт і візуальний редактор Studio. Просто на сторінці можна писати про свої роботи, змінювати порядок показу й публікувати їх.</p>
+<p>Приклад такого портфоліо зараз перед вами. Достатньо безплатного облікового запису на Vercel і кількох кроків налаштування, щоб отримати той самий редактор, компоненти й засоби публікації, якими користуюсь я.</p>
+<p>Від самого початку я думав передусім про людей поза сферою ІТ. Архітекторка знає, які креслення найкраще покажуть, як змінилася квартира після ремонту. Учителька пам’ятає, яка послідовність вправ допомогла класу зрозуміти дроби. Чому заради розповіді про свою роботу вони мають опановувати веброзробку чи щомісяця платити за ще одну підписку?</p>
+<h2>Що далі після копіювання шаблону?</h2>
+<p>Хороший шаблон дає вам гарно оформлену сторінку. Для мене справжня перевірка настає згодом, коли потрібно щось на ній змінити без сторонньої допомоги.</p>
+<p>Уявіть, що архітекторка хоче почати портфоліо з перепланування квартири. Вона має світлини готового інтер’єру, але найцікавіше рішення легше пояснити на початковому плані. Архітекторка перенесла прохід між кухнею та вітальнею, і з’явилося місце для обіднього столу.</p>
+<p>У Studio вона може розмістити план перед світлинами, під кресленням пояснити своє рішення й перевірити на телефоні, чи зручно стежити за розповіддю. Щоб вставити зображення, досить ввести <code>/</code> у потрібному місці. А щоб проєкт першим з’явився на головній сторінці, його треба перетягнути на початок списку вибраних робіт.</p>
+<p>Саме тому я реалізував редагування безпосередньо на сторінці. Авторка сама вирішує, що відвідувачі побачать спершу, пробує іншу послідовність і публікує матеріал, коли задоволена результатом.</p>
+<h2>Вартість утримання сайту залежить від рішень на етапі проєктування</h2>
+<p>Я міг оприлюднити вихідний код і залишити кожному вибір редактора, налаштування сервера та їхнє поєднання. Тоді найскладнішу частину роботи довелося б виконувати саме тим, кому я хотів допомогти.</p>
+<p>Тому я вбудував Studio у шаблон. В онлайн-версії сайт і редактор працюють разом завдяки Vercel Functions і Vercel Blob. Вам не потрібно розгортати й обслуговувати окремий бекенд. Редактор безплатний, код відкритий.</p>
+<p>Для чернеток і опублікованих сторінок я виділив окремі сховища. Ви можете тиждень готувати новий опис проєкту, а відвідувачі тим часом бачитимуть попередню версію. Публічний сайт має доступ лише до опублікованих матеріалів.</p>
+<p>Після публікації оновлюються HTML сторінки, попередній перегляд посилань і мапа сайту. Через виправлення одного речення більше не потрібно збирати весь сайт заново. Іноді зміни з’являються з невеликою затримкою.</p>
+<h2>Чого я очікую від власного портфоліо</h2>
+<p>Я сам презентую свої роботи в Profolio Kit. Це дає мені змогу перевіряти власні рішення на практиці. Чи можу я на одній сторінці пояснити технічний вибір людині, яка вперше бачить мою роботу, і дати достатньо подробиць для фахової розмови з іншими інженерами?</p>
+<p>Для <a href="/uk/portfolio/bmg-money/">розбору проєкту BMG Money</a> я створив інтерактивний приклад із вигаданими даними. Виберіть іншого клієнта, і графік, кнопки й показники набудуть його фірмового стилю. Вартість інвестицій у портфелі залишиться незмінною. Однієї дії досить, щоб зрозуміти, що команда мала адаптувати, а що зберегти.</p>
+<p>Так само ретельно я продумав основу продукту. Об’єднав компоненти в дизайн-систему й додав до Studio інструмент Storybook, щоб спільнота могла вивчати й розширювати її. Сайт підтримує 30 мов. Кожен переклад має власний заголовок, опис і адресу. Коли спілкуюся з командою з іншої країни, можу надіслати пряме посилання на проєкт її мовою.</p>
+<h2>Як опублікувати власне портфоліо</h2>
+<p>Відкрийте <a href="https://github.com/gui25/profolio-kit#deploy-to-vercel">інструкцію з налаштування Profolio Kit</a> і натисніть <strong>Deploy with Vercel</strong>. Vercel створить копію шаблону у вибраному обліковому записі Git. Установіть пароль для Studio й підтвердьте створення двох сховищ, приватного для чернеток і відкритого для сайту.</p>
+<p>Після розгортання відкрийте <code>/designer/</code> на своєму домені. Просто в браузері можна змінити фото, вибрати тему, відредагувати вступ і опублікувати перший проєкт. Безплатний <a href="https://vercel.com/docs/plans/hobby">тариф Hobby</a> на Vercel передбачає особисте некомерційне використання в межах установлених квот.</p>
+<p><a href="https://profolio-kit.vercel.app/uk/">Переглянути приклад портфоліо</a> · <a href="https://github.com/gui25/profolio-kit">Переглянути код на GitHub</a></p></div>
  
  <div class="read-more measure">
  <a class="section-link" href="/uk/blog/"><svg class="icon book" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 4 6 3.5 2 4v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2Zm0 0v15"/></svg>Блог</a>

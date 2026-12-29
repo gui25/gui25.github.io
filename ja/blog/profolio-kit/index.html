@@ -5,7 +5,7 @@
      <meta name="viewport" content="width=device-width,initial-scale=1">
      <title>私が Profolio Kit を作った理由 · Guilherme Bernardo Silva</title>
  <link rel="canonical" href="https://gui25.github.io/ja/blog/profolio-kit/">
- <meta name="description" content="クライアント名を出せなくても、自分の仕事を具体的に伝える方法があります。">
+ <meta name="description" content="コードを書いたり有料の編集ツールを契約したりせずに、どんな職業の人でも Vercel で自分のポートフォリオを公開できるよう、オープンソースのビジュアルエディターを開発しました。">
  <link rel="alternate" hreflang="ar" href="https://gui25.github.io/ar/blog/profolio-kit/" />
 <link rel="alternate" hreflang="bn" href="https://gui25.github.io/bn/blog/profolio-kit/" />
 <link rel="alternate" hreflang="cs" href="https://gui25.github.io/cs/blog/profolio-kit/" />
@@ -40,7 +40,7 @@
  <meta property="og:type" content="article">
 <meta property="og:site_name" content="Guilherme Bernardo Silva">
 <meta property="og:title" content="私が Profolio Kit を作った理由 · Guilherme Bernardo Silva">
-<meta property="og:description" content="クライアント名を出せなくても、自分の仕事を具体的に伝える方法があります。">
+<meta property="og:description" content="コードを書いたり有料の編集ツールを契約したりせずに、どんな職業の人でも Vercel で自分のポートフォリオを公開できるよう、オープンソースのビジュアルエディターを開発しました。">
 <meta property="og:url" content="https://gui25.github.io/ja/blog/profolio-kit/">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:image" content="https://gui25.github.io/share.png">
@@ -51,7 +51,7 @@
 <meta property="article:published_time" content="2026-12-28">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="私が Profolio Kit を作った理由 · Guilherme Bernardo Silva">
-<meta name="twitter:description" content="クライアント名を出せなくても、自分の仕事を具体的に伝える方法があります。">
+<meta name="twitter:description" content="コードを書いたり有料の編集ツールを契約したりせずに、どんな職業の人でも Vercel で自分のポートフォリオを公開できるよう、オープンソースのビジュアルエディターを開発しました。">
 <meta name="twitter:image" content="https://gui25.github.io/share.png">
 <meta name="twitter:image:alt" content="私が Profolio Kit を作った理由">
 <meta property="og:locale:alternate" content="ar_EG">
@@ -83,7 +83,7 @@
 <meta property="og:locale:alternate" content="vi_VN">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:locale:alternate" content="zh_TW">
- <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://gui25.github.io/ja/blog/profolio-kit/#content","headline":"私が Profolio Kit を作った理由","description":"クライアント名を出せなくても、自分の仕事を具体的に伝える方法があります。","url":"https://gui25.github.io/ja/blog/profolio-kit/","inLanguage":"ja","image":"https://gui25.github.io/share.png","datePublished":"2026-12-28","keywords":["Profolio Kit","Open Source"],"mainEntityOfPage":{"@type":"WebPage","@id":"https://gui25.github.io/ja/blog/profolio-kit/","name":"私が Profolio Kit を作った理由 · Guilherme Bernardo Silva","inLanguage":"ja","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://gui25.github.io/ja/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://gui25.github.io/ja/blog/"},{"@type":"ListItem","position":3,"name":"私が Profolio Kit を作った理由","item":"https://gui25.github.io/ja/blog/profolio-kit/"}]}},"author":{"@type":"Person","@id":"https://gui25.github.io/#person","name":"Guilherme Bernardo Silva","url":"https://gui25.github.io/ja/"}}</script>
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://gui25.github.io/ja/blog/profolio-kit/#content","headline":"私が Profolio Kit を作った理由","description":"コードを書いたり有料の編集ツールを契約したりせずに、どんな職業の人でも Vercel で自分のポートフォリオを公開できるよう、オープンソースのビジュアルエディターを開発しました。","url":"https://gui25.github.io/ja/blog/profolio-kit/","inLanguage":"ja","image":"https://gui25.github.io/share.png","datePublished":"2026-12-28","keywords":["Profolio Kit","Open Source"],"mainEntityOfPage":{"@type":"WebPage","@id":"https://gui25.github.io/ja/blog/profolio-kit/","name":"私が Profolio Kit を作った理由 · Guilherme Bernardo Silva","inLanguage":"ja","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://gui25.github.io/ja/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://gui25.github.io/ja/blog/"},{"@type":"ListItem","position":3,"name":"私が Profolio Kit を作った理由","item":"https://gui25.github.io/ja/blog/profolio-kit/"}]}},"author":{"@type":"Person","@id":"https://gui25.github.io/#person","name":"Guilherme Bernardo Silva","url":"https://gui25.github.io/ja/"}}</script>
      <meta name="theme-color" content="#090909">
      <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
      <link rel="icon" href="/mark.svg" sizes="any" type="image/svg+xml">
@@ -120,22 +120,34 @@
  <div class="measure">
  <div class="entry-top"><a class="section-link" href="/ja/blog/"><svg class="icon book" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 4 6 3.5 2 4v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2Zm0 0v15"/></svg>ブログ</a><span class="byline"><time datetime="2026-12-28">2026年12月28日</time></span></div>
  <h1 id="entry-title" lang="ja" dir="auto">私が Profolio Kit を作った理由</h1>
- <p class="deck" lang="ja" dir="auto">クライアント名を出せなくても、自分の仕事を具体的に伝える方法があります。</p>
+ <p class="deck" lang="ja" dir="auto">コードを書いたり有料の編集ツールを契約したりせずに、どんな職業の人でも Vercel で自分のポートフォリオを公開できるよう、オープンソースのビジュアルエディターを開発しました。</p>
  <div data-project-meta><div class="technames" dir="auto">Profolio Kit · Open Source</div></div>
  
  </div>
  <div class="art " dir="ltr" aria-hidden="true">
  <img width="1024" height="512" loading="eager" fetchpriority="high" alt="" src="/covers/profolio-kit.svg" decoding="async">
  </div>
- <div class="prose measure" lang="ja" dir="ltr" data-copy-label="コードをコピー" data-copied-label="コピーしました"><p>「ダッシュボードの開発に携わりました」と読むと、私には一つ疑問が残ります。あなた自身が決めたことは何でしょうか。その答えを一人ひとりが自分の言葉で書ける場所を作りたくて、オープンソースの Profolio Kit を開発しました。</p>
-<h2>一つの判断から書き始める</h2>
-<p>サポート担当者が、注文を一件ずつ開かないと対応の優先順位を決められないとします。私なら、各注文の横に納期を表示した一覧のラフ案を載せます。ここで知りたいのは、注文日よりも納期を目立たせた理由です。</p>
-<p>私なら架空のデータを使って Studio で例を作ります。それから同僚にスマートフォンでページを読んでもらい、何が変わったかを聞きます。判断の理由まで説明してもらえたら、伝えたかったことが届いたとわかります。</p>
-<h2>ページ上で直接書く</h2>
-<p>仕事の成果を公開しやすくするために、個人で開発を始めました。写真の説明文は写真の横に置いて初めて良し悪しがわかります。そこで Studio ではページを直接編集し、<code>/</code> で画像やコード、操作できる例を挿入できるようにしました。再利用できる部品は Storybook にまとめました。</p>
-<p>Profolio Kit は私自身が企画したプロジェクトです。編集の流れを設計し、画面を実装しました。ほかの方も自分のポートフォリオを作れるようにソースコードを公開しています。</p>
-<p>テンプレートは30言語に対応し、言語ごとのタイトルや説明、翻訳間の SEO リンクを備えています。リポジトリを手元にコピーすれば無料で始められます。</p>
-<p><a href="https://profolio-kit.vercel.app/ja/">Profolio Kit を見る</a> · <a href="https://github.com/gui25/profolio-kit">GitHub</a></p></div>
+ <div class="prose measure" lang="ja" dir="ltr" data-copy-label="コードをコピー" data-copied-label="コピーしました"><p>誰もが自分の仕事を丁寧に伝えられるポートフォリオを作れるようにしたい。そう考えて、オープンソースの Profolio Kit を開発しました。好みに合わせてすぐに使えるサイトのテンプレートと、ページ上で直接文章を書き、作品を並べて公開できるビジュアルエディター Studio を組み合わせたプロジェクトです。</p>
+<p>私が目指したものを実際にご覧いただけるのが、このポートフォリオです。Vercel の無料アカウントを用意し、いくつかの設定を済ませれば、私がここで使っているエディターやコンポーネント、公開の仕組みをそのまま使えます。</p>
+<p>構想の段階から、特に念頭に置いていたのは IT 業界以外で働く人たちです。改修の意図を伝えるにはどの図面を見せればいいか、建築家はよく知っています。一連の授業を通じて子どもたちが分数をどう理解していったかは、先生が語れます。その経験を伝えるために、二人ともウェブ開発を学んだり、毎月のサブスクをもう一つ増やしたりする必要があるでしょうか。</p>
+<h2>テンプレートをコピーした、その先</h2>
+<p>優れたテンプレートなら、最初から見栄えのいいページが手に入ります。私が本当の試金石だと考えたのは、次にページを変更したくなったとき、自分の手で更新できるかどうかです。</p>
+<p>先ほどの建築家が、マンションの一室を改修した事例を最初に紹介したいとします。完成写真はありますが、いちばんの工夫は元の間取り図を見るとよくわかります。リビングとキッチンを結ぶ動線を変えて、ダイニングテーブルを置く場所を生み出したのです。</p>
+<p>Studio なら、写真の前に間取り図を置き、その下に変更の理由を書いて、スマートフォンで読み進めたときの流れを確認できます。画像は挿入したい位置で <code>/</code> を入力して追加できます。トップページの先頭にこの事例を出すには、注目のプロジェクト一覧の一番上までドラッグします。</p>
+<p>ページ上で直接編集できるようにしたのは、仕事を手がけた本人に、伝え方まで自分で決めてほしかったからです。最初に何を見せるかを考え、別の順序も試し、納得できたところで公開できます。</p>
+<h2>運用コストも設計のうち</h2>
+<p>ソースコードを公開して、エディターの契約やサーバーの構築、両者の接続を利用者に任せる方法もありました。それでは、私が力になりたい人たちに、いちばん難しい作業を委ねてしまいます。</p>
+<p>そこで、Studio をテンプレートに組み込みました。ホスティング版は Vercel Functions と Vercel Blob を使ってサイトとエディターを連携させるため、利用者が個別にバックエンドを構築して保守する必要はありません。エディターは無料で、ソースコードも公開しています。</p>
+<p>下書きと公開版は保存先を分けました。新しい事例の準備に一週間かけても、その間は今のページを公開したままにできます。公開サイトが読み取れるのは公開済みの内容だけです。</p>
+<p>公開すると、新しい内容がページの HTML、リンクを共有したときのプレビュー、サイトマップに反映されます。文章を少し直すたびにサイト全体をビルドする必要はありません。変更の反映には少し時間がかかることがあります。</p>
+<h2>自分のポートフォリオに求めた水準</h2>
+<p>私自身、仕事を紹介するのに Profolio Kit を使っています。そのおかげで、設計の判断を実際の仕事に照らして確かめられます。私の仕事を初めて見る人に技術選定の理由を伝えながら、同じページに、エンジニア同士で議論できるだけの具体的な情報も載せられるでしょうか。</p>
+<p>たとえば、<a href="/ja/portfolio/bmg-money/">BMG Money の事例</a>では、架空のデータを使ったデモを作りました。顧客企業を切り替えると、グラフやボタン、指標のデザインが各社のブランドに合わせて変わります。運用資産の金額は変わりません。チームが何を変え、何を維持する必要があったのかを、一度の操作で確かめられます。</p>
+<p>製品の土台にも同じように気を配りました。コンポーネントをデザインシステムにまとめ、コミュニティの誰もが試して拡張できるよう Studio に Storybook を組み込みました。サイトは 30 言語に対応し、翻訳ごとに独自のタイトル、説明、URL を持ちます。海外のチームには、相手が使う言語の事例を直接共有できます。</p>
+<h2>自分のポートフォリオを公開するには</h2>
+<p><a href="https://github.com/gui25/profolio-kit#deploy-to-vercel">Profolio Kit のセットアップガイド</a>を開き、<strong>Deploy with Vercel</strong> を選びます。Vercel が指定の Git アカウントにテンプレートをコピーします。Studio のパスワードを設定し、下書き用の非公開ストレージとサイト用の公開ストレージを確認してください。</p>
+<p>デプロイが完了したら、自分のサイトの <code>/designer/</code> を開きます。写真の変更、テーマの選択、自己紹介の編集から最初のプロジェクトの公開まで、ブラウザー上で行えます。個人の非商用サイトなら、Vercel の無料 <a href="https://vercel.com/docs/plans/hobby">Hobby プラン</a> の利用枠内で運用できます。</p>
+<p><a href="https://profolio-kit.vercel.app/ja/">ポートフォリオの例を見る</a> · <a href="https://github.com/gui25/profolio-kit">GitHub でコードを見る</a></p></div>
  
  <div class="read-more measure">
  <a class="section-link" href="/ja/blog/"><svg class="icon book" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 4 6 3.5 2 4v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2Zm0 0v15"/></svg>ブログ</a>

@@ -5,7 +5,7 @@
      <meta name="viewport" content="width=device-width,initial-scale=1">
      <title>Miksi tein Profolio Kitin · Guilherme Bernardo Silva</title>
  <link rel="canonical" href="https://gui25.github.io/fi/blog/profolio-kit/">
- <meta name="description" content="Näin kerrot työstäsi mainitsematta asiakkaan nimeä.">
+ <meta name="description" content="Kehitin maksuttoman avoimen lähdekoodin editorin, jolla kuka tahansa voi julkaista oman portfolionsa Vercelissä ilman ohjelmointitaitoja.">
  <link rel="alternate" hreflang="ar" href="https://gui25.github.io/ar/blog/profolio-kit/" />
 <link rel="alternate" hreflang="bn" href="https://gui25.github.io/bn/blog/profolio-kit/" />
 <link rel="alternate" hreflang="cs" href="https://gui25.github.io/cs/blog/profolio-kit/" />
@@ -40,7 +40,7 @@
  <meta property="og:type" content="article">
 <meta property="og:site_name" content="Guilherme Bernardo Silva">
 <meta property="og:title" content="Miksi tein Profolio Kitin · Guilherme Bernardo Silva">
-<meta property="og:description" content="Näin kerrot työstäsi mainitsematta asiakkaan nimeä.">
+<meta property="og:description" content="Kehitin maksuttoman avoimen lähdekoodin editorin, jolla kuka tahansa voi julkaista oman portfolionsa Vercelissä ilman ohjelmointitaitoja.">
 <meta property="og:url" content="https://gui25.github.io/fi/blog/profolio-kit/">
 <meta property="og:locale" content="fi_FI">
 <meta property="og:image" content="https://gui25.github.io/share.png">
@@ -51,7 +51,7 @@
 <meta property="article:published_time" content="2026-12-28">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Miksi tein Profolio Kitin · Guilherme Bernardo Silva">
-<meta name="twitter:description" content="Näin kerrot työstäsi mainitsematta asiakkaan nimeä.">
+<meta name="twitter:description" content="Kehitin maksuttoman avoimen lähdekoodin editorin, jolla kuka tahansa voi julkaista oman portfolionsa Vercelissä ilman ohjelmointitaitoja.">
 <meta name="twitter:image" content="https://gui25.github.io/share.png">
 <meta name="twitter:image:alt" content="Miksi tein Profolio Kitin">
 <meta property="og:locale:alternate" content="ar_EG">
@@ -83,7 +83,7 @@
 <meta property="og:locale:alternate" content="vi_VN">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:locale:alternate" content="zh_TW">
- <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://gui25.github.io/fi/blog/profolio-kit/#content","headline":"Miksi tein Profolio Kitin","description":"Näin kerrot työstäsi mainitsematta asiakkaan nimeä.","url":"https://gui25.github.io/fi/blog/profolio-kit/","inLanguage":"fi","image":"https://gui25.github.io/share.png","datePublished":"2026-12-28","keywords":["Profolio Kit","Open Source"],"mainEntityOfPage":{"@type":"WebPage","@id":"https://gui25.github.io/fi/blog/profolio-kit/","name":"Miksi tein Profolio Kitin · Guilherme Bernardo Silva","inLanguage":"fi","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Etusivu","item":"https://gui25.github.io/fi/"},{"@type":"ListItem","position":2,"name":"Blogi","item":"https://gui25.github.io/fi/blog/"},{"@type":"ListItem","position":3,"name":"Miksi tein Profolio Kitin","item":"https://gui25.github.io/fi/blog/profolio-kit/"}]}},"author":{"@type":"Person","@id":"https://gui25.github.io/#person","name":"Guilherme Bernardo Silva","url":"https://gui25.github.io/fi/"}}</script>
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://gui25.github.io/fi/blog/profolio-kit/#content","headline":"Miksi tein Profolio Kitin","description":"Kehitin maksuttoman avoimen lähdekoodin editorin, jolla kuka tahansa voi julkaista oman portfolionsa Vercelissä ilman ohjelmointitaitoja.","url":"https://gui25.github.io/fi/blog/profolio-kit/","inLanguage":"fi","image":"https://gui25.github.io/share.png","datePublished":"2026-12-28","keywords":["Profolio Kit","Open Source"],"mainEntityOfPage":{"@type":"WebPage","@id":"https://gui25.github.io/fi/blog/profolio-kit/","name":"Miksi tein Profolio Kitin · Guilherme Bernardo Silva","inLanguage":"fi","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Etusivu","item":"https://gui25.github.io/fi/"},{"@type":"ListItem","position":2,"name":"Blogi","item":"https://gui25.github.io/fi/blog/"},{"@type":"ListItem","position":3,"name":"Miksi tein Profolio Kitin","item":"https://gui25.github.io/fi/blog/profolio-kit/"}]}},"author":{"@type":"Person","@id":"https://gui25.github.io/#person","name":"Guilherme Bernardo Silva","url":"https://gui25.github.io/fi/"}}</script>
      <meta name="theme-color" content="#090909">
      <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
      <link rel="icon" href="/mark.svg" sizes="any" type="image/svg+xml">
@@ -120,22 +120,34 @@
  <div class="measure">
  <div class="entry-top"><a class="section-link" href="/fi/blog/"><svg class="icon book" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 4 6 3.5 2 4v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2Zm0 0v15"/></svg>Blogi</a><span class="byline"><time datetime="2026-12-28">28.12.2026</time></span></div>
  <h1 id="entry-title" lang="fi" dir="auto">Miksi tein Profolio Kitin</h1>
- <p class="deck" lang="fi" dir="auto">Näin kerrot työstäsi mainitsematta asiakkaan nimeä.</p>
+ <p class="deck" lang="fi" dir="auto">Kehitin maksuttoman avoimen lähdekoodin editorin, jolla kuka tahansa voi julkaista oman portfolionsa Vercelissä ilman ohjelmointitaitoja.</p>
  <div data-project-meta><div class="technames" dir="auto">Profolio Kit · Open Source</div></div>
  
  </div>
  <div class="art " dir="ltr" aria-hidden="true">
  <img width="1024" height="512" loading="eager" fetchpriority="high" alt="" src="/covers/profolio-kit.svg" decoding="async">
  </div>
- <div class="prose measure" lang="fi" dir="ltr" data-copy-label="Kopioi koodi" data-copied-label="Koodi kopioitu"><p>Kun luen, että joku oli mukana kehittämässä koontinäyttöä, jään miettimään, mistä hän päätti itse. Tein avoimen lähdekoodin Profolio Kitin, jotta jokainen voisi vastata tähän kysymykseen omin sanoin.</p>
-<h2>Aloita yhdestä valinnasta</h2>
-<p>Kuvittele, että asiakaspalvelijan täytyy avata jokainen tilaus nähdäkseen, mikä niistä on kiireellisin. Näyttäisin luonnoksen listasta, jossa jokaisen tilauksen vieressä on viimeinen toimituspäivä. Miksi korostit juuri sitä tilauspäivän sijaan?</p>
-<p>Käyttäisin Studiossa keksittyjä tietoja. Pyytäisin sitten työkaveria lukemaan sivun puhelimella ja kertomaan, mikä muuttui. Jos hän osaa perustella valinnan, teksti on tehnyt tehtävänsä.</p>
-<h2>Kirjoita suoraan sivulle</h2>
-<p>Aloitin tämän oman projektini auttaakseni muita julkaisemaan töitään. Kuvatekstiä oli vaikea arvioida näkemättä kuvaa. Siksi Studiossa voi muokata sivua suoraan ja lisätä kuvia, koodia ja vuorovaikutteisia esimerkkejä komennolla <code>/</code>. Kokosin uudelleenkäytettävät osat Storybookiin.</p>
-<p>Kehitin Profolio Kitin omasta aloitteestani. Suunnittelin muokkauksen vaiheet, toteutin käyttöliittymän ja julkaisin lähdekoodin, jotta muutkin voivat luoda oman portfolionsa.</p>
-<p>Pohja tukee 30 kieltä, kielikohtaisia otsikoita, kuvauksia ja käännösten välisiä SEO-linkkejä. Voit aloittaa maksutta kopioimalla koodin omalle koneellesi.</p>
-<p><a href="https://profolio-kit.vercel.app/fi/">Tutustu Profolio Kitiin</a> · <a href="https://github.com/gui25/profolio-kit">GitHub</a></p></div>
+ <div class="prose measure" lang="fi" dir="ltr" data-copy-label="Kopioi koodi" data-copied-label="Koodi kopioitu"><p>Halusin, että kuka tahansa voi tehdä itselleen viimeistellyn portfolion. Siksi kehitin Profolio Kitin. Tässä avoimen lähdekoodin projektissa yhdistyvät muokattava sivustopohja ja Studio, visuaalinen editori, jolla voit kirjoittaa, järjestellä ja julkaista töitäsi suoraan sivulla.</p>
+<p>Oma portfolioni on esimerkki siitä, mitä halusin tuoda kaikkien ulottuville. Kun luot maksuttoman Vercel-tilin ja määrität muutaman asetuksen, saat käyttöösi saman editorin, komponentit ja julkaisutyökalut, joita itse käytän tällä sivustolla.</p>
+<p>Ajattelin alusta asti erityisesti niitä, jotka työskentelevät teknologia-alan ulkopuolella. Arkkitehti tietää, mitkä pohjapiirrokset havainnollistavat remonttia parhaiten. Opettaja tietää, millainen tehtäväsarja auttoi oppilaita ymmärtämään murtolukuja. Miksi heidän pitäisi opetella tekemään verkkosivuja tai maksaa taas yhdestä kuukausitilauksesta voidakseen esitellä työtään?</p>
+<h2>Mitä tapahtuu, kun olet kopioinut sivustopohjan?</h2>
+<p>Hyvä pohja antaa sinulle valmiiksi suunnitellun sivun. Minusta sen toimivuus punnitaan vasta, kun haluat muuttaa sivua ilman ulkopuolista apua.</p>
+<p>Kuvittele, että arkkitehti haluaa esitellä portfoliossaan ensimmäisenä asunnon remontin. Hänellä on valokuvia valmiista huoneista, mutta kiinnostavin ratkaisu hahmottuu parhaiten alkuperäisestä pohjapiirroksesta. Kun keittiön ja olohuoneen välinen kulkuaukko siirrettiin toiseen paikkaan, ruokapöydälle vapautui tilaa.</p>
+<p>Studiossa hän voi sijoittaa pohjapiirroksen ennen kuvia, selittää muutoksen piirroksen alla ja tarkistaa puhelimella, toimiiko järjestys. Kuvan saa lisättyä kirjoittamalla merkin <code>/</code> haluttuun kohtaan. Projektin voi nostaa etusivun kärkeen vetämällä sen ensimmäiseksi esittelyyn valittujen töiden luettelossa.</p>
+<p>Siksi suunnittelin Studion niin, että sivua voi muokata suoraan sen omassa näkymässä. Työn tekijä päättää itse, mitä kävijä näkee ensin, voi kokeilla toista järjestystä ja julkaista, kun kokonaisuus toimii.</p>
+<h2>Suunnitteluratkaisut vaikuttavat ylläpitokustannuksiin</h2>
+<p>Olisin voinut julkaista lähdekoodin ja jättää jokaisen tehtäväksi etsiä editorin, ottaa palvelimen käyttöön ja yhdistää ne. Silloin vaikein osuus olisi jäänyt juuri niille, joita halusin auttaa.</p>
+<p>Siksi rakensin Studion osaksi sivustopohjaa. Verkossa sivusto ja editori toimivat yhdessä Vercel Functions- ja Vercel Blob -palvelujen avulla. Sinun ei tarvitse asentaa tai ylläpitää erillistä taustajärjestelmää. Editori on maksuton ja lähdekoodi avoin.</p>
+<p>Varasin luonnoksille ja julkaistuille sivuille erilliset tallennustilat. Voit työstää uutta projektikuvausta viikon ajan samalla, kun aiempi versio pysyy verkossa. Julkinen sivusto voi lukea vain julkaistua sisältöä.</p>
+<p>Julkaisun jälkeen sivun HTML, linkkien esikatselut ja sivustokartta päivittyvät uuden version perusteella. Tekstin korjaaminen ei enää vaadi koko sivuston rakentamista uudelleen. Muutos voi näkyä pienellä viiveellä.</p>
+<h2>Mitä vaadin omalta portfolioltani?</h2>
+<p>Esittelen omat työni Profolio Kitillä, joten voin arvioida valintojani käytännössä. Pystynkö selittämään teknisen ratkaisun henkilölle, joka näkee työni ensimmäistä kertaa, ja tarjoamaan samalla sivulla toiselle kehittäjälle tarpeeksi yksityiskohtia keskustelun pohjaksi?</p>
+<p>Tein <a href="/fi/portfolio/bmg-money/">BMG Money</a> -projektin esittelyä varten demon, jossa käytin kuvitteellisia tietoja. Kun vaihdat asiakasta, kaavio, painikkeet ja tunnusluvut saavat uuden visuaalisen ilmeen. Sijoitusten arvot säilyvät ennallaan. Yksi napsautus näyttää, mitä tiimin piti muuttaa ja minkä piti pysyä samana.</p>
+<p>Panostin yhtä paljon tekniseen perustaan. Kokosin komponentit yhtenäiseksi suunnittelujärjestelmäksi ja liitin Storybookin Studioon, jotta yhteisö voi tutkia ja kehittää komponentteja edelleen. Sivusto tukee 30 kieltä. Jokaisella käännöksellä on oma otsikko, kuvaus ja verkko-osoite. Kun keskustelen ulkomaisen tiimin kanssa, voin lähettää suoran linkin projektin esittelyyn heidän omalla kielellään.</p>
+<h2>Näin julkaiset oman portfoliosi</h2>
+<p>Avaa <a href="https://github.com/gui25/profolio-kit#deploy-to-vercel">Profolio Kitin käyttöönotto-opas</a> ja valitse <strong>Deploy with Vercel</strong>. Vercel kopioi sivustopohjan valitsemallesi Git-tilille. Aseta Studion salasana ja vahvista kaksi tallennustilaa, yksityinen luonnoksille ja julkinen sivustolle.</p>
+<p>Kun sivusto on valmis, avaa osoite <code>/designer/</code> omalla sivustollasi. Voit vaihtaa kuvan, valita teeman, muokata esittelyäsi ja julkaista ensimmäisen projektisi selaimessa. Vercelin <a href="https://vercel.com/docs/plans/hobby">maksuton Hobby-paketti</a> on tarkoitettu henkilökohtaiseen, ei-kaupalliseen käyttöön paketin käyttörajojen puitteissa.</p>
+<p><a href="https://profolio-kit.vercel.app/fi/">Katso esimerkkiportfoliota</a> · <a href="https://github.com/gui25/profolio-kit">Tutustu koodiin GitHubissa</a></p></div>
  
  <div class="read-more measure">
  <a class="section-link" href="/fi/blog/"><svg class="icon book" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 4 6 3.5 2 4v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2Zm0 0v15"/></svg>Blogi</a>
