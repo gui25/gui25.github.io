@@ -3420,3 +3420,193 @@ body.canvas-only #edit-drawer .history-actions button {
     justify-self: end;
   }
 }
+
+/* Keep native keyboard, form and assistive technology behaviour. */
+:root select:not([multiple], [size]) {
+  --menu-bg: var(--surface, #fff);
+  --menu-fg: var(--ink, #202124);
+  --menu-edge: var(--line, var(--edge));
+  --menu-tone: var(--accent);
+  --menu-tint: color-mix(in srgb, var(--menu-tone) 13%, var(--menu-bg));
+  cursor: pointer;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-inline-size: 0;
+  font-weight: 520;
+  transition:
+    border-color 0.16s,
+    box-shadow 0.16s;
+}
+:root select:not([multiple], [size]):not(:disabled):is(:hover, :focus-visible, :open) {
+  border-color: color-mix(in srgb, var(--menu-tone) 65%, var(--menu-edge)) !important;
+}
+:root select:not([multiple], [size]):focus-visible {
+  outline: 2px solid var(--menu-tone);
+  outline-offset: 3px;
+}
+:root select:not([multiple], [size]):disabled {
+  opacity: 0.56;
+  cursor: not-allowed;
+}
+:root select:not([multiple], [size]) option {
+  background-color: var(--menu-bg);
+  color: var(--menu-fg);
+}
+@supports (appearance: base-select) and selector(::picker(select)) {
+  :root select:not([multiple], [size]),
+  :root select:not([multiple], [size])::picker(select) {
+    appearance: base-select !important;
+  }
+  :root select:not([multiple], [size]) {
+    align-items: center;
+    gap: 0.6em;
+    background-image: none !important;
+    padding-inline-end: 12px !important;
+    overflow: hidden;
+  }
+  :root select:not([multiple], [size])::picker-icon {
+    content: '';
+    display: block;
+    width: 7px;
+    height: 7px;
+    flex: none;
+    margin-inline: auto 3px;
+    border: solid currentColor;
+    border-width: 0 1.7px 1.7px 0;
+    opacity: 0.78;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 0.17s ease-out;
+  }
+  :root select:not([multiple], [size]):open::picker-icon {
+    transform: translateY(2px) rotate(225deg);
+  }
+  :root select:not([multiple], [size]):open {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--menu-tone) 15%, transparent);
+  }
+  :root select:not([multiple], [size])::picker(select) {
+    box-sizing: border-box;
+    margin-block: 6px;
+    min-inline-size: min(13rem, calc(100vw - 24px));
+    inline-size: max-content;
+    min-inline-size: min(max(13rem, anchor-size(width)), calc(100vw - 24px));
+    max-inline-size: min(32rem, calc(100vw - 24px));
+    max-block-size: min(22rem, 50dvh);
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--menu-edge) transparent;
+    padding: 5px;
+    border-radius: 14px;
+    border: 1px solid var(--menu-edge);
+    background: var(--menu-bg);
+    color: var(--menu-fg);
+    box-shadow:
+      0 12px 35px -8px #0004,
+      0 2px 5px #0001;
+    font:
+      500 15px/1.4 Inter,
+      system-ui,
+      sans-serif;
+    text-align: start;
+  }
+  :root select:not([multiple], [size]) option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    min-block-size: 44px;
+    border-radius: 9px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    font: inherit;
+    color: var(--menu-fg);
+    background: transparent !important;
+  }
+  :root select:not([multiple], [size]) option + option {
+    margin-top: 2px;
+  }
+  :root select:not([multiple], [size]) option:not(:disabled):is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--menu-fg) 8%, var(--menu-bg)) !important;
+  }
+  :root select:not([multiple], [size]) option:checked {
+    font-weight: 650;
+    background: var(--menu-tint) !important;
+  }
+  :root select:not([multiple], [size]) option::checkmark {
+    content: '';
+    display: block;
+    order: 2;
+    margin-inline-start: auto;
+    flex: none;
+    width: 6px;
+    height: 11px;
+    border: solid color-mix(in srgb, var(--menu-tone) 75%, var(--menu-fg));
+    border-width: 0 2px 2px 0;
+    transform: translate(-2px, -1px) rotate(45deg);
+  }
+  :root select:not([multiple], [size]) option:focus-visible {
+    outline: 2px solid var(--menu-tone);
+    outline-offset: -2px;
+  }
+  :root select:not([multiple], [size]) option:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root select:not([multiple], [size]),
+    :root select:not([multiple], [size])::picker-icon {
+      transition: none;
+    }
+  }
+  @media (forced-colors: active) {
+    :root select:not([multiple], [size]) option:checked {
+      outline: 2px solid Highlight;
+      outline-offset: -3px;
+    }
+    :root select:not([multiple], [size]) option::checkmark {
+      border-color: Highlight;
+    }
+  }
+}
+
+@supports (appearance: base-select) and selector(::picker(select)) {
+  :root #studio-pages {
+    padding-inline-end: 4px !important;
+    gap: 6px;
+  }
+  :root #studio-pages::picker-icon {
+    width: 6px;
+    height: 6px;
+  }
+  :root #studio-pages::picker(select) {
+    min-inline-size: min(15rem, calc(100vw - 24px));
+  }
+  :root #studio-pages option::before {
+    content: '';
+    display: block;
+    flex: none;
+    width: 18px;
+    height: 18px;
+    background: currentColor;
+    opacity: 0.7;
+    mask: var(--route-icon) center/contain no-repeat;
+  }
+  #studio-pages option[value=''] {
+    --route-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 10 12 3l9 7v11h-6v-7H9v7H3z' fill='none' stroke='black' stroke-width='1.7' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");
+  }
+  #studio-pages option[value='experience'] {
+    --route-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 7h18v14H3z M8 7V3h8v4 M3 12q9 5 18 0 M12 13v3' fill='none' stroke='black' stroke-width='1.7' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");
+  }
+  #studio-pages option[value='portfolio'] {
+    --route-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 5h7l2 3h9v12H3z M3 11h18' fill='none' stroke='black' stroke-width='1.7' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");
+  }
+  #studio-pages option[value='blog'] {
+    --route-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 3h10l4 4v14H5z M9 10h6 M9 14h6 M9 18h4' fill='none' stroke='black' stroke-width='1.7' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");
+  }
+}
+@media (max-width: 780px), (pointer: coarse) and (max-width: 1024px) and (max-height: 500px) {
+  body.visual-mobile:not(.wide) #studio-pages::picker(select) {
+    margin-block-start: 31px;
+  }
+}
